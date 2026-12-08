@@ -1,0 +1,10 @@
+uint32 vazio;
+vazio
+bool gravado;
+gravado
+address armazem;
+armazem
+string memory classe;
+bytes(classe).length
+string memory tipo = "tipo 2";
+bytes(tipo).length

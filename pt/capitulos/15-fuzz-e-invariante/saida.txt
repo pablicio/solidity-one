@@ -1,0 +1,152 @@
+$ forge test --match-contract FuzzTest
+Compiling 21 files with Solc 0.8.38
+Solc 0.8.38 finished in 568.85ms
+Compiler run successful!
+
+Ran 2 tests for test/Fuzz.t.sol:FuzzTest
+[PASS] testFuzz_DivergenteReverte(uint32,string) (runs: 1000, μ: 176065, ~: 176321)
+[PASS] testFuzz_SegundaNuncaGrava(uint32,uint32) (runs: 1000, μ: 178496, ~: 178482)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 232.21ms (461.43ms CPU time)
+
+Ran 1 test suite in 233.21ms (232.21ms CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)
+[saída 0]
+$ forge test --match-contract FuzzTest
+Compiling 1 files with Solc 0.8.38
+Solc 0.8.38 finished in 15.12ms
+Compiler run successful with warnings:
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> src/Recibos.sol:161:9:
+    |
+161 |         string calldata classificacao
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+Ran 2 tests for test/Fuzz.t.sol:FuzzTest
+[FAIL: next call did not revert as expected; counterexample: calldata=0x817aa85a000000000000000000000000000000000000000000000000000000000897d03700000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000014f090b482e0b2a2f09eb9923c786b625df0908087000000000000000000000000 args=[144166967 [1.441e8], "𐴂ಢ𞹒<xkb]𐀇"]] testFuzz_DivergenteReverte(uint32,string) (runs: 0, μ: 0, ~: 0)
+[PASS] testFuzz_SegundaNuncaGrava(uint32,uint32) (runs: 1000, μ: 177596, ~: 177586)
+Suite result: FAILED. 1 passed; 1 failed; 0 skipped; finished in 67.17ms (91.80ms CPU time)
+
+Ran 1 test suite in 67.93ms (67.17ms CPU time): 1 tests passed, 1 failed, 0 skipped (2 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/Fuzz.t.sol:FuzzTest
+[FAIL: next call did not revert as expected; counterexample: calldata=0x817aa85a000000000000000000000000000000000000000000000000000000000897d03700000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000014f090b482e0b2a2f09eb9923c786b625df0908087000000000000000000000000 args=[144166967 [1.441e8], "𐴂ಢ𞹒<xkb]𐀇"]] testFuzz_DivergenteReverte(uint32,string) (runs: 0, μ: 0, ~: 0)
+
+Encountered a total of 1 failing tests, 1 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger
+
+Fuzz seed: 0xa92c8039eea0b5af5e0421bd2f0ee56733ba1fc76b511183166929db96b6139a (use `--fuzz-seed` to reproduce)
+[saída 1]
+$ forge test --match-contract InvarianteTest
+Compiling 21 files with Solc 0.8.38
+Solc 0.8.38 finished in 571.62ms
+Compiler run successful!
+
+Ran 1 test for test/Invariante.t.sol:InvarianteTest
+[PASS] invariant_UmReciboPorLote() (runs: 64, calls: 3200, reverts: 0)
+
+╭----------+----------+-------+---------+----------╮
+| Contract | Selector | Calls | Reverts | Discards |
++==================================================+
+| Armazem  | confirma | 3200  | 0       | 0        |
+╰----------+----------+-------+---------+----------╯
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 608.27ms (606.03ms CPU time)
+
+Ran 1 test suite in 663.65ms (608.27ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+[saída 0]
+$ forge test --match-contract InvarianteTest
+Compiling 1 files with Solc 0.8.38
+Solc 0.8.38 finished in 20.18ms
+Compiler run successful!
+{"timestamp":1795820295,"event":"failure","invariant":"invariant_UmReciboPorLote","target":"test/Invariante.t.sol:InvarianteTest","reason":"assertion failed: 3 != 2"}
+
+Ran 1 test for test/Invariante.t.sol:InvarianteTest
+[FAIL: assertion failed: 3 != 2]
+	[Sequence] (original: 3, shrunk: 2)
+		sender=0xF85589D1dF2E9c506600F7B8284934dFF12B7c19 addr=[test/Invariante.t.sol:Armazem]0x2e234DAe75C793f67A35089C9d99245E1C58470b calldata=confirma(uint32,uint32) args=[1, 1]
+		sender=0x0792E87B80D5E2F3D27BD25a0eBc76cD179bdd45 addr=[test/Invariante.t.sol:Armazem]0x2e234DAe75C793f67A35089C9d99245E1C58470b calldata=confirma(uint32,uint32) args=[1, 1]
+ invariant_UmReciboPorLote() (runs: 1, calls: 3, reverts: 0)
+
+╭----------+----------+-------+---------+----------╮
+| Contract | Selector | Calls | Reverts | Discards |
++==================================================+
+| Armazem  | confirma | 3     | 0       | 0        |
+╰----------+----------+-------+---------+----------╯
+
+Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 790.29ms (788.63ms CPU time)
+
+Ran 1 test suite in 791.66ms (790.29ms CPU time): 0 tests passed, 1 failed, 0 skipped (1 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/Invariante.t.sol:InvarianteTest
+[FAIL: assertion failed: 3 != 2]
+	[Sequence] (original: 3, shrunk: 2)
+		sender=0xF85589D1dF2E9c506600F7B8284934dFF12B7c19 addr=[test/Invariante.t.sol:Armazem]0x2e234DAe75C793f67A35089C9d99245E1C58470b calldata=confirma(uint32,uint32) args=[1, 1]
+		sender=0x0792E87B80D5E2F3D27BD25a0eBc76cD179bdd45 addr=[test/Invariante.t.sol:Armazem]0x2e234DAe75C793f67A35089C9d99245E1C58470b calldata=confirma(uint32,uint32) args=[1, 1]
+ invariant_UmReciboPorLote() (runs: 1, calls: 3, reverts: 0)
+
+Encountered a total of 1 failing tests, 0 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test
+
+Fuzz seed: 0xb70a6d2db929b86df827f3b95677a2900147efa82459c72498fba92a772bf888 (use `--fuzz-seed` to reproduce)
+[saída 1]
+$ forge test --match-test testFuzz_SegundaNuncaGrava -vvv --fuzz-runs 10
+Compiling 2 files with Solc 0.8.38
+Solc 0.8.38 finished in 623.83ms
+Compiler run successful!
+
+Ran 1 test for test/Fuzz.t.sol:FuzzTest
+[PASS] testFuzz_SegundaNuncaGrava(uint32,uint32) (runs: 10, μ: 178484, ~: 178482)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 3.18ms (2.43ms CPU time)
+
+Ran 1 test suite in 9.84ms (3.18ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+[saída 0]
+$ forge test
+Compiling 23 files with Solc 0.8.38
+Solc 0.8.38 finished in 829.90ms
+Compiler run successful!
+
+Ran 19 tests for test/Recibos.t.sol:RecibosTest
+[PASS] test_AutorizarAvisa() (gas: 65266)
+[PASS] test_Caso441() (gas: 182941)
+[PASS] test_DepoisDaRetificacaoVale302() (gas: 255543)
+[PASS] test_DesautorizarFechaAPorta() (gas: 68870)
+[PASS] test_Existe() (gas: 147029)
+[PASS] test_PrimeiraConfirmacaoGrava() (gas: 156595)
+[PASS] test_QuemPublicouEACooperativa() (gas: 18431)
+[PASS] test_RetificarAvisaAntesEDepois() (gas: 178923)
+[PASS] test_RetificarUmaVez() (gas: 225272)
+[PASS] test_RevertClassificacaoVazia() (gas: 40070)
+[PASS] test_RevertLoteZero() (gas: 40216)
+[PASS] test_RevertQuandoDiverge() (gas: 174313)
+[PASS] test_RevertQuemNaoEArmazem() (gas: 41079)
+[PASS] test_RevertRetificarInexistente() (gas: 38170)
+[PASS] test_RevertRetificarSemMotivoOuSacas() (gas: 191224)
+[PASS] test_RevertSacasZero() (gas: 40245)
+[PASS] test_RevertSoCooperativaAutoriza() (gas: 36516)
+[PASS] test_SegundaConfirmacaoDevolveOMesmo() (gas: 178795)
+[PASS] test_SegundaConfirmacaoNaoAvisaDeNovo() (gas: 181342)
+Suite result: ok. 19 passed; 0 failed; 0 skipped; finished in 30.51ms (5.15ms CPU time)
+
+Ran 2 tests for test/Fuzz.t.sol:FuzzTest
+[PASS] testFuzz_DivergenteReverte(uint32,string) (runs: 1000, μ: 176099, ~: 176333)
+[PASS] testFuzz_SegundaNuncaGrava(uint32,uint32) (runs: 1000, μ: 178495, ~: 178482)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 101.58ms (131.07ms CPU time)
+
+Ran 1 test for test/Invariante.t.sol:InvarianteTest
+[PASS] invariant_UmReciboPorLote() (runs: 64, calls: 3200, reverts: 0)
+
+╭----------+----------+-------+---------+----------╮
+| Contract | Selector | Calls | Reverts | Discards |
++==================================================+
+| Armazem  | confirma | 3200  | 0       | 0        |
+╰----------+----------+-------+---------+----------╯
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 599.27ms (597.98ms CPU time)
+
+Ran 3 test suites in 600.85ms (731.36ms CPU time): 22 tests passed, 0 failed, 0 skipped (22 total tests)
+[saída 0]

@@ -1,0 +1,176 @@
+$ chisel   # sessao1
+uint32 sacas = 320;
+sacas
+type(uint32).max
+type(uint8).max
+uint8 pequeno = 255;
+pequeno + 1
+---
+Welcome to Chisel! Type `!help` to show available commands.
+Type: uint32
+├ Hex: 0x140
+├ Hex (full word): 0x0000000000000000000000000000000000000000000000000000000000000140
+└ Decimal: 320
+Type: uint32
+├ Hex: 0xffffffff
+├ Hex (full word): 0x00000000000000000000000000000000000000000000000000000000ffffffff
+└ Decimal: 4294967295
+Type: uint8
+├ Hex: 0xff
+├ Hex (full word): 0x00000000000000000000000000000000000000000000000000000000000000ff
+└ Decimal: 255
+Traces:
+  [351] 0xBd770416a3345F91E4B34576cb804a576fa48EB1::run()
+    └─ ← [Revert] panic: arithmetic underflow or overflow (0x11)
+
+Error: Failed to inspect expression
+[saída 0]
+$ chisel   # sessao2
+uint32 vazio;
+vazio
+bool gravado;
+gravado
+address armazem;
+armazem
+string memory classe;
+bytes(classe).length
+string memory tipo = "tipo 2";
+bytes(tipo).length
+---
+Welcome to Chisel! Type `!help` to show available commands.
+Type: uint32
+├ Hex: 0x0
+├ Hex (full word): 0x0000000000000000000000000000000000000000000000000000000000000000
+└ Decimal: 0
+Type: bool
+└ Value: false
+Type: address
+└ Data: 0x0000000000000000000000000000000000000000
+Type: uint256
+├ Hex: 0x0
+├ Hex (full word): 0x0000000000000000000000000000000000000000000000000000000000000000
+└ Decimal: 0
+Type: uint256
+├ Hex: 0x6
+├ Hex (full word): 0x0000000000000000000000000000000000000000000000000000000000000006
+└ Decimal: 6
+[saída 0]
+$ chisel   # sessao3
+uint32 negativo = -1;
+---
+Welcome to Chisel! Type `!help` to show available commands.
+Error: Compiler run failed:
+Error (9574): Type int_const -1 is not implicitly convertible to expected type uint32. Cannot implicitly convert signed literal to unsigned type.
+  --> ReplContract.sol:16:9:
+   |
+16 |         uint32 negativo = -1;
+   |         ^^^^^^^^^^^^^^^^^^^^
+[saída 0]
+$ chisel   # sessao4
+uint32 sacas = 320;
+uint64 kg = sacas * 60;
+kg
+uint8 pequeno = 200;
+uint32 grande = pequeno;
+grande
+uint8 de_volta = grande;
+---
+Welcome to Chisel! Type `!help` to show available commands.
+Type: uint64
+├ Hex: 0x4b00
+├ Hex (full word): 0x0000000000000000000000000000000000000000000000000000000000004b00
+└ Decimal: 19200
+Type: uint32
+├ Hex: 0xc8
+├ Hex (full word): 0x00000000000000000000000000000000000000000000000000000000000000c8
+└ Decimal: 200
+Error: Compiler run failed:
+Error (9574): Type uint32 is not implicitly convertible to expected type uint8.
+  --> ReplContract.sol:20:1:
+   |
+20 | uint8 de_volta = grande;
+   | ^^^^^^^^^^^^^^^^^^^^^^^
+[saída 0]
+$ chisel   # sessao5
+uint32 safra = 80000;
+uint64 gramas = safra * 60000;
+uint64 certo = uint64(safra) * 60000;
+certo
+---
+Welcome to Chisel! Type `!help` to show available commands.
+Traces:
+  [391] 0xBd770416a3345F91E4B34576cb804a576fa48EB1::run()
+    └─ ← [Revert] panic: arithmetic underflow or overflow (0x11)
+
+Error: Failed to execute edited contract!
+Type: uint64
+├ Hex: 0x11e1a3000
+├ Hex (full word): 0x000000000000000000000000000000000000000000000000000000011e1a3000
+└ Decimal: 4800000000
+[saída 0]
+$ chisel   # sessao5b
+uint32 safra = 80000;
+uint64 certo = uint64(safra) * 60000;
+certo
+---
+Welcome to Chisel! Type `!help` to show available commands.
+Type: uint64
+├ Hex: 0x11e1a3000
+├ Hex (full word): 0x000000000000000000000000000000000000000000000000000000011e1a3000
+└ Decimal: 4800000000
+[saída 0]
+$ forge build
+Compiling 1 files with Solc 0.8.38
+Solc 0.8.38 finished in 3.01ms
+Compiler run successful!
+[saída 0]
+$ forge build
+Compiling 1 files with Solc 0.8.38
+Solc 0.8.38 finished in 2.24ms
+Error: Compiler run failed:
+Error (7407): Type int_const -1 is not implicitly convertible to expected type uint32. Cannot implicitly convert signed literal to unsigned type.
+ --> src/Recibos.sol:5:20:
+  |
+5 |     uint32 sacas = -1;
+  |                    ^^
+[saída 1]
+$ chisel   # sessao6
+string memory a = "café";
+string memory b = unicode"café";
+bytes(b).length
+address ezequiel = 0x70997970C51812dc3A010C7d01b50e0d17dc79C8;
+ezequiel
+address errado = 0x70997970c51812dc3a010c7d01b50e0d17dc79c8;
+---
+Welcome to Chisel! Type `!help` to show available commands.
+Error: "string memory a = "café""
+Type: uint256
+├ Hex: 0x5
+├ Hex (full word): 0x0000000000000000000000000000000000000000000000000000000000000005
+└ Decimal: 5
+Type: address
+└ Data: 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+$ forge build
+Compiling 1 files with Solc 0.8.38
+Solc 0.8.38 finished in 27.09ms
+Error: Compiler run failed:
+Error (8936): Invalid character in string. If you are trying to use Unicode characters, use a unicode"..." string literal.
+ --> src/Recibos.sol:6:28:
+  |
+6 |     string classificacao = "café arábica";
+  |                            ^^^^^
+[saída 1]
+$ forge build
+Compiling 1 files with Solc 0.8.38
+Solc 0.8.38 finished in 2.16ms
+Error: Compiler run failed:
+Error (9429): This looks like an address but has an invalid checksum. Correct checksummed address: "0x70997970C51812dc3A010C7d01b50e0d17dc79C8". If this is not used as an address, please prepend '00'. For more information please see https://docs.soliditylang.org/en/develop/types.html#address-literals
+SyntaxError: This looks like an address but has an invalid checksum. Correct checksummed address: "0x70997970C51812dc3A010C7d01b50e0d17dc79C8". If this is not used as an address, please prepend '00'. For more information please see https://docs.soliditylang.org/en/develop/types.html#address-literals
+ --> src/Recibos.sol:8:9:
+  |
+8 |         0x70997970c51812dc3a010c7d01b50e0d17dc79C8;
+  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[saída 1]
+$ cast to-check-sum-address 0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+[saída 0]

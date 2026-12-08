@@ -1,0 +1,20 @@
+services:
+  piloto:
+    build: .
+    image: cerrado-bancada
+    command: ["anvil", "--host", "0.0.0.0"]
+    ports:
+      - "8545:8545"
+
+  bancada:
+    image: cerrado-bancada
+    depends_on:
+      - piloto
+    environment:
+      ETH_RPC_URL: http://piloto:8545
+    env_file:
+      - contas.env
+    volumes:
+      - ../cerrado:/home/clara/cerrado
+      - ../piloto:/home/clara/piloto:ro
+    working_dir: /home/clara/cerrado

@@ -1,0 +1,77 @@
+$ forge test
+Compiling 21 files with Solc 0.8.38
+Solc 0.8.38 finished in 637.30ms
+Compiler run successful!
+
+Ran 3 tests for test/Recibos.t.sol:RecibosTest
+[PASS] test_GravaOLote() (gas: 111295)
+[PASS] test_LoteQueNaoVeio() (gas: 24441)
+[PASS] test_ZeroSacasNaoEAusencia() (gas: 95984)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 978.15µs (510.53µs CPU time)
+
+Ran 1 test suite in 10.26ms (978.15µs CPU time): 3 tests passed, 0 failed, 0 skipped (3 total tests)
+[saída 0]
+$ forge test
+Compiling 1 files with Solc 0.8.38
+Solc 0.8.38 finished in 7.40ms
+Compiler run successful with warnings:
+Warning (2018): Function state mutability can be restricted to view
+  --> src/Recibos.sol:14:5:
+   |
+14 |     function gravar(
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+Ran 3 tests for test/Recibos.t.sol:RecibosTest
+[FAIL: assertion failed: 0 != 320] test_GravaOLote() (gas: 50561)
+[PASS] test_LoteQueNaoVeio() (gas: 24441)
+[FAIL: assertion failed] test_ZeroSacasNaoEAusencia() (gas: 58816)
+Suite result: FAILED. 1 passed; 2 failed; 0 skipped; finished in 69.30ms (68.52ms CPU time)
+
+Ran 1 test suite in 70.34ms (69.30ms CPU time): 1 tests passed, 2 failed, 0 skipped (3 total tests)
+
+Failing tests:
+Encountered 2 failing tests in test/Recibos.t.sol:RecibosTest
+[FAIL: assertion failed: 0 != 320] test_GravaOLote() (gas: 50561)
+[FAIL: assertion failed] test_ZeroSacasNaoEAusencia() (gas: 58816)
+
+Encountered a total of 2 failing tests, 1 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 2 failed tests
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger
+[saída 1]
+$ forge build
+Compiling 1 files with Solc 0.8.38
+Solc 0.8.38 finished in 2.36ms
+Error: Compiler run failed:
+Error (6651): Data location must be "storage", "memory" or "calldata" for variable, but none was given.
+  --> src/Recibos.sol:19:9:
+   |
+19 |         Recibo r = recibos[lote];
+   |         ^^^^^^^^
+[saída 1]
+$ chisel
+uint32[] memory sacas = new uint32[](2);
+sacas[0] = 320;
+uint32[] memory outra = sacas;
+outra[0] = 302;
+sacas[0]
+---
+Welcome to Chisel! Type `!help` to show available commands.
+Type: uint32
+├ Hex: 0x12e
+├ Hex (full word): 0x000000000000000000000000000000000000000000000000000000000000012e
+└ Decimal: 302
+$ forge inspect Recibos abi
+
+╭----------+----------------------------------------------+------------╮
+| Type     | Signature                                    | Selector   |
++======================================================================+
+| function | existe(uint32) view returns (bool)           | 0xbe200a1d |
+|----------+----------------------------------------------+------------|
+| function | gravar(uint32,uint32,string) nonpayable      | 0x889b3af4 |
+|----------+----------------------------------------------+------------|
+| function | recibo(uint32) view returns (Recibos.Recibo) | 0x44aa9635 |
+╰----------+----------------------------------------------+------------╯
+
+[saída 0]

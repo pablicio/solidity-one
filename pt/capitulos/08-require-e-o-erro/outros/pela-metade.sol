@@ -1,0 +1,45 @@
+// SPDX-License-Identifier: MIT
+pragma solidity 0.8.38;
+
+contract Recibos {
+    struct Recibo {
+        uint32 sacas;
+        string classificacao;
+        address armazem;
+        uint64 gravadoEm;
+    }
+
+    mapping(uint32 => Recibo) recibos;
+
+    function gravar(
+        uint32 lote,
+        uint32 sacas,
+        string calldata classificacao
+    ) external {
+        Recibo storage r = recibos[lote];
+        r.sacas = sacas;
+        r.armazem = msg.sender;
+        r.gravadoEm = uint64(block.timestamp);
+        require(
+            bytes(classificacao).length != 0,
+            "classificacao vazia"
+        );
+        r.classificacao = classificacao;
+    }
+
+    function recibo(uint32 lote)
+        external
+        view
+        returns (Recibo memory)
+    {
+        return recibos[lote];
+    }
+
+    function existe(uint32 lote)
+        external
+        view
+        returns (bool)
+    {
+        return recibos[lote].gravadoEm != 0;
+    }
+}

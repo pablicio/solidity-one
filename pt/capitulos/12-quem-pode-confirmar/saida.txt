@@ -1,0 +1,205 @@
+$ forge build --force
+Compiling 21 files with Solc 0.8.38
+Solc 0.8.38 finished in 1.37s
+Compiler run successful!
+[saída 0]
+$ forge build
+Compiling 1 files with Solc 0.8.38
+Solc 0.8.38 finished in 14.43ms
+Error: Compiler run failed:
+Error (1581): Cannot write to immutable here: Immutable variables can only be initialized inline or assigned directly in the constructor.
+  --> src/Recibos.sol:68:9:
+   |
+68 |         cooperativa = armazem;
+   |         ^^^^^^^^^^^
+[saída 1]
+$ forge test --match-test test_PrimeiraConfirmacaoGrava
+Error: Compiler run failed:
+Error (2883): Modifier body does not contain '_'.
+  --> src/Recibos.sol:51:26:
+   |
+51 |     modifier soArmazem() {
+   |                          ^ (Relevant source part starts here and spans across multiple lines).
+[saída 1]
+$ forge build --force
+Compiling 21 files with Solc 0.8.38
+Solc 0.8.38 finished in 570.00ms
+Compiler run successful!
+warning[missing-events-access-control]: `armazens` is changed without an event but is used for access control
+   ╭▸ src/Recibos.sol:68:9
+   │
+68 │         armazens[armazem] = sim;
+   │         ━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/missing-events-access-control
+
+warning[unsafe-typecast]: typecast can truncate values
+   ╭▸ src/Recibos.sol:94:23
+   │
+94 │         r.gravadoEm = uint64(block.timestamp);
+   │                       ━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'uint64' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+[saída 0]
+$ forge build --force
+Compiling 21 files with Solc 0.8.38
+Solc 0.8.38 finished in 557.58ms
+Compiler run successful!
+warning[missing-events-access-control]: `armazens` is changed without an event but is used for access control
+   ╭▸ src/Recibos.sol:69:9
+   │
+69 │         armazens[armazem] = sim;
+   │         ━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/missing-events-access-control
+
+warning[unsafe-typecast]: typecast can truncate values
+   ╭▸ src/Recibos.sol:94:23
+   │
+94 │         r.gravadoEm = uint64(block.timestamp);
+   │                       ━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'uint64' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+[saída 0]
+$ forge build --force
+Compiling 21 files with Solc 0.8.38
+Solc 0.8.38 finished in 551.05ms
+Compiler run successful!
+[saída 0]
+$ forge test
+No files changed, compilation skipped
+
+Ran 10 tests for test/Recibos.t.sol:RecibosTest
+[PASS] test_AutorizarAvisa() (gas: 65265)
+[PASS] test_DesautorizarFechaAPorta() (gas: 68672)
+[PASS] test_PrimeiraConfirmacaoGrava() (gas: 154937)
+[PASS] test_QuemPublicouEACooperativa() (gas: 18430)
+[PASS] test_RevertQuandoDiverge() (gas: 173055)
+[PASS] test_RevertQuemNaoEArmazem() (gas: 40838)
+[PASS] test_RevertSacasZero() (gas: 40047)
+[PASS] test_RevertSoCooperativaAutoriza() (gas: 36493)
+[PASS] test_SegundaConfirmacaoDevolveOMesmo() (gas: 177135)
+[PASS] test_SegundaConfirmacaoNaoAvisaDeNovo() (gas: 179550)
+Suite result: ok. 10 passed; 0 failed; 0 skipped; finished in 369.89ms (539.12ms CPU time)
+
+Ran 1 test suite in 677.68ms (369.89ms CPU time): 10 tests passed, 0 failed, 0 skipped (10 total tests)
+[saída 0]
+$ forge test --match-test test_PrimeiraConfirmacaoGrava
+Compiling 1 files with Solc 0.8.38
+Solc 0.8.38 finished in 493.18ms
+Compiler run successful!
+
+Ran 1 test for test/Recibos.t.sol:RecibosTest
+[FAIL: NaoAutorizado(0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496)] test_PrimeiraConfirmacaoGrava() (gas: 31132)
+Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 905.14µs (105.02µs CPU time)
+
+Ran 1 test suite in 8.44ms (905.14µs CPU time): 0 tests passed, 1 failed, 0 skipped (1 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/Recibos.t.sol:RecibosTest
+[FAIL: NaoAutorizado(0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496)] test_PrimeiraConfirmacaoGrava() (gas: 31132)
+
+Encountered a total of 1 failing tests, 0 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger
+[saída 1]
+$ forge create src/Recibos.sol:Recibos --unlocked --from 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 --broadcast --constructor-args 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+Compiling 1 files with Solc 0.8.38
+Solc 0.8.38 finished in 59.41ms
+Compiler run successful!
+Deployer: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+Deployed to: 0x5FbDB2315678afecb367f032d93F642f64180aa3
+Transaction hash: 0xc58723be599bb93b2bdaac766fe85cfd26b9c8a4c1bb21f6a303a13c4d63a684
+[saída 0]
+$ cast call 0x5FbDB2315678afecb367f032d93F642f64180aa3 cooperativa()(address)
+0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+[saída 0]
+$ cast call 0x5FbDB2315678afecb367f032d93F642f64180aa3 armazens(address)(bool) 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+true
+[saída 0]
+$ cast call 0x5FbDB2315678afecb367f032d93F642f64180aa3 armazens(address)(bool) 0x90F79bf6EB2c4f870365E785982E1f101E93b906
+false
+[saída 0]
+$ cast send 0x5FbDB2315678afecb367f032d93F642f64180aa3 confirmar(uint32,uint32,string) 452 320 tipo 2 --unlocked --from 0x90F79bf6EB2c4f870365E785982E1f101E93b906
+Error: Failed to estimate gas: server returned an error response: error code 3: execution reverted: custom error 0xade780e3: 00000000000000000000000090f79bf6eb2c4f870365e785982e1f101e93b906, data: "0xade780e300000000000000000000000090f79bf6eb2c4f870365e785982e1f101e93b906": NaoAutorizado(0x90F79bf6EB2c4f870365E785982E1f101E93b906)
+[saída 1]
+$ cast sig NaoAutorizado(address)
+0xade780e3
+[saída 0]
+$ cast send 0x5FbDB2315678afecb367f032d93F642f64180aa3 autorizar(address,bool) 0x90F79bf6EB2c4f870365E785982E1f101E93b906 true --unlocked --from 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+Error: Failed to estimate gas: server returned an error response: error code 3: execution reverted: custom error 0xade780e3: 00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8, data: "0xade780e300000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8": NaoAutorizado(0x70997970C51812dc3A010C7d01b50e0d17dc79C8)
+[saída 1]
+$ cast send 0x5FbDB2315678afecb367f032d93F642f64180aa3 confirmar(uint32,uint32,string) 452 320 tipo 2 --unlocked --from 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+
+blockHash            0x57f5f8561e2608cbd8afb15e0a16aaae540c3ee052c1ac14ad76cd5f22ffea1f
+blockNumber          2
+contractAddress      
+cumulativeGasUsed    120665
+effectiveGasPrice    885306693
+from                 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+gasUsed              120665
+logs                 [{"address":"0x5fbdb2315678afecb367f032d93f642f64180aa3","topics":["0xa64084e3e9464a2ced1eec88bcf651097cebf1f93c7008acbad85971ce19ad24","0x00000000000000000000000000000000000000000000000000000000000001c4","0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8"],"data":"0x0000000000000000000000000000000000000000000000000000000000000140000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000067469706f20320000000000000000000000000000000000000000000000000000","blockHash":"0x57f5f8561e2608cbd8afb15e0a16aaae540c3ee052c1ac14ad76cd5f22ffea1f","blockNumber":"0x2","blockTimestamp":"0x6af5aa4c","transactionHash":"0xc27f79ced4c57de3819786b9b82cbf07c33a489e7a374a22823aee69c84ccb5e","transactionIndex":"0x0","logIndex":"0x0","removed":false}]
+logsBloom            0x00000000000000000002000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000020000000040000000000000000000000000000000000000000000000000000000840000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000000000200000000000000000000000800000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000100000
+root                 
+status               1 (success)
+transactionHash      0xc27f79ced4c57de3819786b9b82cbf07c33a489e7a374a22823aee69c84ccb5e
+transactionIndex     0
+type                 2
+blobGasPrice         
+blobGasUsed          
+to                   0x5FbDB2315678afecb367f032d93F642f64180aa3
+[saída 0]
+$ cast logs --from-block 0 --address 0x5FbDB2315678afecb367f032d93F642f64180aa3 ArmazemAutorizado(address indexed armazem, bool autorizado)
+- address: 0x5FbDB2315678afecb367f032d93F642f64180aa3
+  blockHash: 0xcc3233edf3089c816b6c429992d21099b50d5c442ebe14be19520add388f1112
+  blockNumber: 1
+  data: 0x0000000000000000000000000000000000000000000000000000000000000001
+  logIndex: 0
+  removed: false
+  topics: [
+  	0x01ecfb52b4963f33cc512c1de4d3e499f7ae282a580659e4978fa734fd2e1ec1
+  	0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8
+  ]
+  transactionHash: 0xc58723be599bb93b2bdaac766fe85cfd26b9c8a4c1bb21f6a303a13c4d63a684
+  transactionIndex: 0
+  decoded:
+  	armazem: 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+  	autorizado: true
+[saída 0]
+$ cast storage 0x5FbDB2315678afecb367f032d93F642f64180aa3 0
+0x0000000000000000000000000000000000000000000000000000000000000000
+[saída 0]
+$ cast storage 0x5FbDB2315678afecb367f032d93F642f64180aa3 1
+0x0000000000000000000000000000000000000000000000000000000000000000
+[saída 0]
+$ sh -c cast code 0x5FbDB2315678afecb367f032d93F642f64180aa3 | grep -o -i f39fd6e51aad88f6f4ce6ab8827279cfffb92266 | wc -l
+2
+[saída 0]
+$ forge inspect Recibos storageLayout
+
+╭---------------+------------------------------------------+------+--------+-------+-------------------------╮
+| Name          | Type                                     | Slot | Offset | Bytes | Contract                |
++============================================================================================================+
+| armazens      | mapping(address => bool)                 | 0    | 0      | 32    | src/Recibos.sol:Recibos |
+|---------------+------------------------------------------+------+--------+-------+-------------------------|
+| recibos       | mapping(uint32 => struct Recibos.Recibo) | 1    | 0      | 32    | src/Recibos.sol:Recibos |
+|---------------+------------------------------------------+------+--------+-------+-------------------------|
+| totalGravados | uint32                                   | 2    | 0      | 4     | src/Recibos.sol:Recibos |
+╰---------------+------------------------------------------+------+--------+-------+-------------------------╯
+
+[saída 0]

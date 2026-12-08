@@ -1,0 +1,170 @@
+$ forge inspect Recibos storageLayout
+
+╭---------------+------------------------------------------+------+--------+-------+-------------------------╮
+| Name          | Type                                     | Slot | Offset | Bytes | Contract                |
++============================================================================================================+
+| armazens      | mapping(address => bool)                 | 0    | 0      | 32    | src/Recibos.sol:Recibos |
+|---------------+------------------------------------------+------+--------+-------+-------------------------|
+| recibos       | mapping(uint32 => struct Recibos.Recibo) | 1    | 0      | 32    | src/Recibos.sol:Recibos |
+|---------------+------------------------------------------+------+--------+-------+-------------------------|
+| totalGravados | uint32                                   | 2    | 0      | 4     | src/Recibos.sol:Recibos |
+╰---------------+------------------------------------------+------+--------+-------+-------------------------╯
+
+[saída 0]
+$ sh -c forge inspect Recibos storageLayout --json | jq -c '.types[] | select(.label == "struct Recibos.Recibo") | .members[] | [.label, .slot, .offset, .type]'
+["sacas","0",0,"t_uint32"]
+["classificacao","1",0,"t_string_storage"]
+["armazem","2",0,"t_address"]
+["gravadoEm","2",20,"t_uint64"]
+["estado","2",28,"t_enum(Estado)5"]
+[saída 0]
+$ forge create src/Recibos.sol:Recibos --unlocked --from 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 --broadcast --constructor-args 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+Compiling 1 files with Solc 0.8.38
+Solc 0.8.38 finished in 15.92ms
+Compiler run successful!
+Deployer: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+Deployed to: 0x5FbDB2315678afecb367f032d93F642f64180aa3
+Transaction hash: 0x367b9538ccaf009dac39475e93affdfa5b9b0539fe288ab9545682459c6d3e46
+[saída 0]
+$ cast send 0x5FbDB2315678afecb367f032d93F642f64180aa3 confirmar(uint32,uint32,string) 441 320 tipo 2 --unlocked --from 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+
+blockHash            0xc54d981af6213534781b1bc4ca3c0a83bee238d5b4a9d0c203e76e8441cf403f
+blockNumber          2
+contractAddress      
+cumulativeGasUsed    121562
+effectiveGasPrice    887432901
+from                 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+gasUsed              121562
+logs                 [{"address":"0x5fbdb2315678afecb367f032d93f642f64180aa3","topics":["0xa64084e3e9464a2ced1eec88bcf651097cebf1f93c7008acbad85971ce19ad24","0x00000000000000000000000000000000000000000000000000000000000001b9","0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8"],"data":"0x0000000000000000000000000000000000000000000000000000000000000140000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000067469706f20320000000000000000000000000000000000000000000000000000","blockHash":"0xc54d981af6213534781b1bc4ca3c0a83bee238d5b4a9d0c203e76e8441cf403f","blockNumber":"0x2","blockTimestamp":"0x6b042ac1","transactionHash":"0x168f743dfd137e0de72db5aa1ff2459b5a3dd74eacebf90c43f01309dff2c95a","transactionIndex":"0x0","logIndex":"0x0","removed":false}]
+logsBloom            0x00000000000000000002000000000000000000001000000000000000000000000080000000000000000000000000000000000001000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000840000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000000000000000040000000000000400000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000100000
+root                 
+status               1 (success)
+transactionHash      0x168f743dfd137e0de72db5aa1ff2459b5a3dd74eacebf90c43f01309dff2c95a
+transactionIndex     0
+type                 2
+blobGasPrice         
+blobGasUsed          
+to                   0x5FbDB2315678afecb367f032d93F642f64180aa3
+[saída 0]
+$ cast index uint32 441 1
+0x3b3d8fdc0e457f18c52a763b37644ee3f861d55f940b66841014bc5abfc0ac28
+[saída 0]
+$ cast storage 0x5FbDB2315678afecb367f032d93F642f64180aa3 0x3b3d8fdc0e457f18c52a763b37644ee3f861d55f940b66841014bc5abfc0ac28
+0x0000000000000000000000000000000000000000000000000000000000000140
+[saída 0]
+$ cast storage 0x5FbDB2315678afecb367f032d93F642f64180aa3 0x3b3d8fdc0e457f18c52a763b37644ee3f861d55f940b66841014bc5abfc0ac29
+0x7469706f2032000000000000000000000000000000000000000000000000000c
+[saída 0]
+$ cast storage 0x5FbDB2315678afecb367f032d93F642f64180aa3 0x3b3d8fdc0e457f18c52a763b37644ee3f861d55f940b66841014bc5abfc0ac2a
+0x00000001000000006b042ac170997970c51812dc3a010c7d01b50e0d17dc79c8
+[saída 0]
+$ cast storage 0x5FbDB2315678afecb367f032d93F642f64180aa3 0x3b3d8fdc0e457f18c52a763b37644ee3f861d55f940b66841014bc5abfc0ac2b
+0x0000000000000000000000000000000000000000000000000000000000000000
+[saída 0]
+$ sh -c forge inspect Recibos storageLayout --json | jq -c '.types[] | select(.label == "struct Recibos.Recibo") | .members[] | [.label, .slot, .offset, .type]'
+["estado","0",0,"t_enum(Estado)5"]
+["sacas","0",1,"t_uint32"]
+["gravadoEm","0",5,"t_uint48"]
+["armazem","0",11,"t_address"]
+["classificacao","1",0,"t_string_storage"]
+[saída 0]
+$ forge test
+Compiling 23 files with Solc 0.8.38
+Solc 0.8.38 finished in 795.93ms
+Compiler run successful!
+
+Ran 19 tests for test/Recibos.t.sol:RecibosTest
+[PASS] test_AutorizarAvisa() (gas: 65266)
+[PASS] test_Caso441() (gas: 159132)
+[PASS] test_DepoisDaRetificacaoVale302() (gas: 224982)
+[PASS] test_DesautorizarFechaAPorta() (gas: 68870)
+[PASS] test_Existe() (gas: 125069)
+[PASS] test_PrimeiraConfirmacaoGrava() (gas: 132788)
+[PASS] test_QuemPublicouEACooperativa() (gas: 18431)
+[PASS] test_RetificarAvisaAntesEDepois() (gas: 152265)
+[PASS] test_RetificarUmaVez() (gas: 196558)
+[PASS] test_RevertClassificacaoVazia() (gas: 40070)
+[PASS] test_RevertLoteZero() (gas: 40216)
+[PASS] test_RevertQuandoDiverge() (gas: 150507)
+[PASS] test_RevertQuemNaoEArmazem() (gas: 41079)
+[PASS] test_RevertRetificarInexistente() (gas: 38066)
+[PASS] test_RevertRetificarSemMotivoOuSacas() (gas: 169264)
+[PASS] test_RevertSacasZero() (gas: 40245)
+[PASS] test_RevertSoCooperativaAutoriza() (gas: 36516)
+[PASS] test_SegundaConfirmacaoDevolveOMesmo() (gas: 154986)
+[PASS] test_SegundaConfirmacaoNaoAvisaDeNovo() (gas: 157533)
+Suite result: ok. 19 passed; 0 failed; 0 skipped; finished in 52.13ms (5.52ms CPU time)
+
+Ran 2 tests for test/Fuzz.t.sol:FuzzTest
+[PASS] testFuzz_DivergenteReverte(uint32,string) (runs: 1000, μ: 152253, ~: 152515)
+[PASS] testFuzz_SegundaNuncaGrava(uint32,uint32) (runs: 1000, μ: 154686, ~: 154673)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 52.29ms (102.46ms CPU time)
+
+Ran 1 test for test/Invariante.t.sol:InvarianteTest
+[PASS] invariant_UmReciboPorLote() (runs: 64, calls: 3200, reverts: 0)
+
+╭----------+----------+-------+---------+----------╮
+| Contract | Selector | Calls | Reverts | Discards |
++==================================================+
+| Armazem  | confirma | 3200  | 0       | 0        |
+╰----------+----------+-------+---------+----------╯
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 494.44ms (493.00ms CPU time)
+
+Ran 3 test suites in 496.05ms (598.86ms CPU time): 22 tests passed, 0 failed, 0 skipped (22 total tests)
+[saída 0]
+$ forge create src/Recibos.sol:Recibos --unlocked --from 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 --broadcast --constructor-args 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+Compiling 1 files with Solc 0.8.38
+Solc 0.8.38 finished in 15.90ms
+Compiler run successful!
+Deployer: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+Deployed to: 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+Transaction hash: 0xcc45166a36460bd3f9666b219ef22c6fcbd51b209122b757d66b003a2a9923b9
+[saída 0]
+$ cast send 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512 confirmar(uint32,uint32,string) 441 320 tipo 2 --unlocked --from 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+
+blockHash            0x6a791ff23ce01f4c4f6e3ad1c6bd35b50acda41a0c02c8b9886b405dba8f374b
+blockNumber          4
+contractAddress      
+cumulativeGasUsed    99706
+effectiveGasPrice    689836644
+from                 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+gasUsed              99706
+logs                 [{"address":"0xe7f1725e7734ce288f8367e1bb143e90bb3f0512","topics":["0xa64084e3e9464a2ced1eec88bcf651097cebf1f93c7008acbad85971ce19ad24","0x00000000000000000000000000000000000000000000000000000000000001b9","0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8"],"data":"0x0000000000000000000000000000000000000000000000000000000000000140000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000067469706f20320000000000000000000000000000000000000000000000000000","blockHash":"0x6a791ff23ce01f4c4f6e3ad1c6bd35b50acda41a0c02c8b9886b405dba8f374b","blockNumber":"0x4","blockTimestamp":"0x6b042ac4","transactionHash":"0xcd80bbc7f28645cf6ce4237d382bbe2190ca117a36231301e7a4f7a8414fc942","transactionIndex":"0x0","logIndex":"0x0","removed":false}]
+logsBloom            0x00000000000000000002000000000000000000001000000000000000000000000080000000000000000000000000000010000001000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000400000001000000000000000000000000000000000000000000000000000000000000000000001000000000000800000000000100000
+root                 
+status               1 (success)
+transactionHash      0xcd80bbc7f28645cf6ce4237d382bbe2190ca117a36231301e7a4f7a8414fc942
+transactionIndex     0
+type                 2
+blobGasPrice         
+blobGasUsed          
+to                   0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+[saída 0]
+$ cast storage 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512 0x3b3d8fdc0e457f18c52a763b37644ee3f861d55f940b66841014bc5abfc0ac28
+0x0070997970c51812dc3a010c7d01b50e0d17dc79c800006b042ac40000014001
+[saída 0]
+$ cast storage 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512 0x3b3d8fdc0e457f18c52a763b37644ee3f861d55f940b66841014bc5abfc0ac29
+0x7469706f2032000000000000000000000000000000000000000000000000000c
+[saída 0]
+$ cast storage 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512 0x3b3d8fdc0e457f18c52a763b37644ee3f861d55f940b66841014bc5abfc0ac2a
+0x0000000000000000000000000000000000000000000000000000000000000000
+[saída 0]
+$ cast keccak 0x00000000000000000000000000000000000000000000000000000000000001b90000000000000000000000000000000000000000000000000000000000000001
+0x3b3d8fdc0e457f18c52a763b37644ee3f861d55f940b66841014bc5abfc0ac28
+[saída 0]
+$ cast abi-encode f(uint32,uint256) 441 1
+0x00000000000000000000000000000000000000000000000000000000000001b90000000000000000000000000000000000000000000000000000000000000001
+[saída 0]
+$ cast to-ascii 0x7469706f2032
+tipo 2
+[saída 0]
+$ cast storage 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512 2
+0x0000000000000000000000000000000000000000000000000000000000000001
+[saída 0]
+$ cast call 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512 recibo(uint32)((uint8,uint32,uint48,address,string)) 441
+(1, 320, 1795435204 [1.795e9], 0x70997970C51812dc3A010C7d01b50e0d17dc79C8, "tipo 2")
+[saída 0]
+$ cast to-dec 0x6b042ac2
+1795435202
+[saída 0]

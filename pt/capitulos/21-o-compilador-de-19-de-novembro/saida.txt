@@ -1,0 +1,209 @@
+warning: adding embedded git repository: lib/forge-std
+hint: You've added another git repository inside your current repository.
+hint: Clones of the outer repository will not contain the contents of
+hint: the embedded repository and will not know how to obtain it.
+hint: If you meant to add a submodule, use:
+hint: 
+hint: 	git submodule add <url> lib/forge-std
+hint: 
+hint: If you added this path by mistake, you can remove it from the
+hint: index with:
+hint: 
+hint: 	git rm --cached lib/forge-std
+hint: 
+hint: See "git help submodule" for more information.
+$ ls /home/clara/.svm
+0.7.6
+0.8.38
+0.8.39
+[saída 0]
+$ jq -c ."0.8.38" /livro/capitulos/21-o-compilador-de-19-de-novembro/outros/bugs_by_version.json
+{"bugs":["ABIDecodeStaticArrayMemoryAliasing","OverlappingRecursiveStorageStructCopyCorruption","OverlappingRecursiveStorageStructCopyCorruptionViaIR"],"released":"2026-10-22"}
+[saída 0]
+$ jq -c ."0.8.39" /livro/capitulos/21-o-compilador-de-19-de-novembro/outros/bugs_by_version.json
+{"bugs":["ABIDecodeStaticArrayMemoryAliasing"],"released":"2026-11-19"}
+[saída 0]
+$ jq -r .[] | select(.name == "OverlappingRecursiveStorageStructCopyCorruption") | .uid, .summary, .introduced, .fixed, .severity /livro/capitulos/21-o-compilador-de-19-de-novembro/outros/bugs.json
+SOL-2026-8
+Overwriting a recursive struct in storage with a struct nested inside it could silently corrupt storage.
+0.4.9
+0.8.39
+medium
+[saída 0]
+$ jq -r .[] | select(.name == "ABIDecodeStaticArrayMemoryAliasing") | .uid, .summary, .fixed, .severity /livro/capitulos/21-o-compilador-de-19-de-novembro/outros/bugs.json
+SOL-2026-9
+With ABI coder v1, a statically sized array obtained by calling ``abi.decode`` on a ``bytes memory`` value is not copied and instead refers to the memory of the decoded byte array.
+0.9.0
+very low
+[saída 0]
+$ jq ."0.7.6".bugs | length /livro/capitulos/21-o-compilador-de-19-de-novembro/outros/bugs_by_version.json
+15
+[saída 0]
+$ grep -n struct\|Recibo\[\] src/IRecibos.sol src/Recibos.sol
+src/IRecibos.sol:14:    struct Recibo {
+src/Recibos.sol:29:    constructor(address armazem) {
+[saída 0]
+$ forge snapshot --match-contract RecibosTest
+Compiling 22 files with Solc 0.8.38
+Solc 0.8.38 finished in 632.22ms
+Compiler run successful!
+
+Ran 19 tests for test/Recibos.t.sol:RecibosTest
+[PASS] test_AutorizarAvisa() (gas: 65266)
+[PASS] test_Caso441() (gas: 159132)
+[PASS] test_DepoisDaRetificacaoVale302() (gas: 224982)
+[PASS] test_DesautorizarFechaAPorta() (gas: 68870)
+[PASS] test_Existe() (gas: 125069)
+[PASS] test_PrimeiraConfirmacaoGrava() (gas: 132788)
+[PASS] test_QuemPublicouEACooperativa() (gas: 18431)
+[PASS] test_RetificarAvisaAntesEDepois() (gas: 152265)
+[PASS] test_RetificarUmaVez() (gas: 196558)
+[PASS] test_RevertClassificacaoVazia() (gas: 40070)
+[PASS] test_RevertLoteZero() (gas: 40216)
+[PASS] test_RevertQuandoDiverge() (gas: 150507)
+[PASS] test_RevertQuemNaoEArmazem() (gas: 41079)
+[PASS] test_RevertRetificarInexistente() (gas: 38066)
+[PASS] test_RevertRetificarSemMotivoOuSacas() (gas: 169264)
+[PASS] test_RevertSacasZero() (gas: 40245)
+[PASS] test_RevertSoCooperativaAutoriza() (gas: 36516)
+[PASS] test_SegundaConfirmacaoDevolveOMesmo() (gas: 154986)
+[PASS] test_SegundaConfirmacaoNaoAvisaDeNovo() (gas: 157533)
+Suite result: ok. 19 passed; 0 failed; 0 skipped; finished in 2.52ms (7.82ms CPU time)
+
+Ran 1 test suite in 12.58ms (2.52ms CPU time): 19 tests passed, 0 failed, 0 skipped (19 total tests)
+[saída 0]
+$ forge test --use 0.8.39
+Error: Encountered invalid compiler version in src/IRecibos.sol: No compiler version exists that matches the version requirement: =0.8.38
+Encountered invalid compiler version in src/Recibos.sol: No compiler version exists that matches the version requirement: =0.8.38
+Encountered invalid compiler version in test/Fuzz.t.sol: No compiler version exists that matches the version requirement: =0.8.38
+Encountered invalid compiler version in test/Invariante.t.sol: No compiler version exists that matches the version requirement: =0.8.38
+Encountered invalid compiler version in test/Leitor.t.sol: No compiler version exists that matches the version requirement: =0.8.38
+Encountered invalid compiler version in test/Recibos.t.sol: No compiler version exists that matches the version requirement: =0.8.38
+[saída 1]
+$ git switch -c compilador-0839
+Switched to a new branch 'compilador-0839'
+[saída 0]
+$ grep -rln 0.8.38 src test script foundry.toml
+src/Recibos.sol
+src/IRecibos.sol
+test/Recibos.t.sol
+test/Leitor.t.sol
+test/Fuzz.t.sol
+test/Invariante.t.sol
+script/Implanta.s.sol
+foundry.toml
+[saída 0]
+$ git diff --stat
+ foundry.toml          | 2 +-
+ script/Implanta.s.sol | 2 +-
+ src/IRecibos.sol      | 2 +-
+ src/Recibos.sol       | 2 +-
+ test/Fuzz.t.sol       | 2 +-
+ test/Invariante.t.sol | 2 +-
+ test/Leitor.t.sol     | 2 +-
+ test/Recibos.t.sol    | 2 +-
+ 8 files changed, 8 insertions(+), 8 deletions(-)
+[saída 0]
+$ forge test
+Compiling 25 files with Solc 0.8.39
+Solc 0.8.39 finished in 687.07ms
+Compiler run successful!
+
+Ran 1 test for test/Leitor.t.sol:LeitorTest
+[PASS] test_LeitorSoConheceAInterface() (gas: 521750)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 813.46µs (487.94µs CPU time)
+
+Ran 19 tests for test/Recibos.t.sol:RecibosTest
+[PASS] test_AutorizarAvisa() (gas: 65266)
+[PASS] test_Caso441() (gas: 159132)
+[PASS] test_DepoisDaRetificacaoVale302() (gas: 224982)
+[PASS] test_DesautorizarFechaAPorta() (gas: 68870)
+[PASS] test_Existe() (gas: 125069)
+[PASS] test_PrimeiraConfirmacaoGrava() (gas: 132788)
+[PASS] test_QuemPublicouEACooperativa() (gas: 18431)
+[PASS] test_RetificarAvisaAntesEDepois() (gas: 152265)
+[PASS] test_RetificarUmaVez() (gas: 196558)
+[PASS] test_RevertClassificacaoVazia() (gas: 40070)
+[PASS] test_RevertLoteZero() (gas: 40216)
+[PASS] test_RevertQuandoDiverge() (gas: 150507)
+[PASS] test_RevertQuemNaoEArmazem() (gas: 41079)
+[PASS] test_RevertRetificarInexistente() (gas: 38066)
+[PASS] test_RevertRetificarSemMotivoOuSacas() (gas: 169264)
+[PASS] test_RevertSacasZero() (gas: 40245)
+[PASS] test_RevertSoCooperativaAutoriza() (gas: 36516)
+[PASS] test_SegundaConfirmacaoDevolveOMesmo() (gas: 154986)
+[PASS] test_SegundaConfirmacaoNaoAvisaDeNovo() (gas: 157533)
+Suite result: ok. 19 passed; 0 failed; 0 skipped; finished in 54.98ms (4.98ms CPU time)
+
+Ran 2 tests for test/Fuzz.t.sol:FuzzTest
+[PASS] testFuzz_DivergenteReverte(uint32,string) (runs: 1000, μ: 152266, ~: 152527)
+[PASS] testFuzz_SegundaNuncaGrava(uint32,uint32) (runs: 1000, μ: 154686, ~: 154673)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 55.38ms (108.65ms CPU time)
+
+Ran 1 test for test/Invariante.t.sol:InvarianteTest
+[PASS] invariant_UmReciboPorLote() (runs: 64, calls: 3200, reverts: 0)
+
+╭----------+----------+-------+---------+----------╮
+| Contract | Selector | Calls | Reverts | Discards |
++==================================================+
+| Armazem  | confirma | 3200  | 0       | 0        |
+╰----------+----------+-------+---------+----------╯
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 493.96ms (492.04ms CPU time)
+
+Ran 4 test suites in 495.64ms (605.14ms CPU time): 23 tests passed, 0 failed, 0 skipped (23 total tests)
+[saída 0]
+$ forge snapshot --match-contract RecibosTest --check
+No files changed, compilation skipped
+
+Ran 19 tests for test/Recibos.t.sol:RecibosTest
+[PASS] test_AutorizarAvisa() (gas: 65266)
+[PASS] test_Caso441() (gas: 159132)
+[PASS] test_DepoisDaRetificacaoVale302() (gas: 224982)
+[PASS] test_DesautorizarFechaAPorta() (gas: 68870)
+[PASS] test_Existe() (gas: 125069)
+[PASS] test_PrimeiraConfirmacaoGrava() (gas: 132788)
+[PASS] test_QuemPublicouEACooperativa() (gas: 18431)
+[PASS] test_RetificarAvisaAntesEDepois() (gas: 152265)
+[PASS] test_RetificarUmaVez() (gas: 196558)
+[PASS] test_RevertClassificacaoVazia() (gas: 40070)
+[PASS] test_RevertLoteZero() (gas: 40216)
+[PASS] test_RevertQuandoDiverge() (gas: 150507)
+[PASS] test_RevertQuemNaoEArmazem() (gas: 41079)
+[PASS] test_RevertRetificarInexistente() (gas: 38066)
+[PASS] test_RevertRetificarSemMotivoOuSacas() (gas: 169264)
+[PASS] test_RevertSacasZero() (gas: 40245)
+[PASS] test_RevertSoCooperativaAutoriza() (gas: 36516)
+[PASS] test_SegundaConfirmacaoDevolveOMesmo() (gas: 154986)
+[PASS] test_SegundaConfirmacaoNaoAvisaDeNovo() (gas: 157533)
+Suite result: ok. 19 passed; 0 failed; 0 skipped; finished in 2.79ms (9.55ms CPU time)
+
+Ran 1 test suite in 8.74ms (2.79ms CPU time): 19 tests passed, 0 failed, 0 skipped (19 total tests)
+[saída 0]
+$ wc -c /tmp/b38.hex /tmp/b39.hex
+12989 /tmp/b38.hex
+12989 /tmp/b39.hex
+25978 total
+[saída 0]
+$ sh -c tail -c 12 /tmp/b38.hex; tail -c 12 /tmp/b39.hex
+30008260033
+30008270033
+[saída 0]
+$ sh -c sed 's/a264697066735822.*//' /tmp/b38.hex | md5sum
+95ee934e0d83c4f8df2e4580803cb996  -
+[saída 0]
+$ sh -c sed 's/a264697066735822.*//' /tmp/b39.hex | md5sum
+95ee934e0d83c4f8df2e4580803cb996  -
+[saída 0]
+$ sh -c cmp -l /tmp/b38.hex /tmp/b39.hex | wc -l
+62
+[saída 0]
+$ git commit -q -am recibos: solc 0.8.39 (SOL-2026-8 nao nos afeta)
+[saída 0]
+$ git log --oneline
+ca4932b recibos: solc 0.8.39 (SOL-2026-8 nao nos afeta)
+4f755c4 recibos em 0.8.38
+[saída 0]
+$ forge build --use 0.9.0
+Error: version not found in artifacts for this platform: 0.9.0
+[saída 1]

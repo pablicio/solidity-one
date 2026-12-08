@@ -1,0 +1,4 @@
+uint32 safra = 80000;
+uint64 gramas = safra * 60000;
+uint64 certo = uint64(safra) * 60000;
+certo

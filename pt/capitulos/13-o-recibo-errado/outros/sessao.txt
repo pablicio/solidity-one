@@ -1,0 +1,6 @@
+enum Estado { Inexistente, Gravado, Retificado }
+Estado e;
+uint8(e)
+uint8(Estado.Retificado)
+uint8 cinco = 5;
+Estado x = Estado(cinco);

@@ -1,0 +1,123 @@
+$ forge build
+Compiling 21 files with Solc 0.8.38
+Solc 0.8.38 finished in 540.41ms
+Error: Compiler run failed:
+Error (8961): Function cannot be declared as view because this expression (potentially) modifies the state.
+  --> src/Recibos.sol:12:9:
+   |
+12 |         sacas = novas;
+   |         ^^^^^
+
+Error (8961): Function cannot be declared as view because this expression (potentially) modifies the state.
+  --> src/Recibos.sol:13:9:
+   |
+13 |         classificacao = classe;
+   |         ^^^^^^^^^^^^^
+
+Warning (2018): Function state mutability can be restricted to view
+  --> test/Recibos.t.sol:14:5:
+   |
+14 |     function test_Grava() public {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+  --> test/Recibos.t.sol:20:5:
+   |
+20 |     function test_PesoKg() public {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+[saída 1]
+$ forge build
+Compiling 21 files with Solc 0.8.38
+Solc 0.8.38 finished in 155.97ms
+Error: Compiler run failed:
+Error (6651): Data location must be "memory" or "calldata" for parameter in external function, but none was given.
+  --> src/Recibos.sol:10:9:
+   |
+10 |         string classe
+   |         ^^^^^^^^^^^^^
+[saída 1]
+$ forge build
+Compiling 21 files with Solc 0.8.38
+Solc 0.8.38 finished in 510.47ms
+Error: Compiler run failed:
+Error (2527): Function declared as pure, but this expression (potentially) reads from the environment or state and thus requires "view".
+  --> src/Recibos.sol:17:21:
+   |
+17 |         return emKg(sacas);
+   |                     ^^^^^
+[saída 1]
+$ forge build
+Warning: dynamic test linking disabled for 1 files: error: unresolved symbol `emKg`
+Compiling 21 files with Solc 0.8.38
+Solc 0.8.38 finished in 148.21ms
+Error: Compiler run failed:
+Error (7576): Undeclared identifier. Did you mean "emKg" or "msg"?
+  --> src/Recibos.sol:17:16:
+   |
+17 |         return emKg(sacas);
+   |                ^^^^
+[saída 1]
+$ forge build
+Compiling 21 files with Solc 0.8.38
+Solc 0.8.38 finished in 553.42ms
+Compiler run successful!
+[saída 0]
+$ forge inspect Recibos abi
+
+╭----------+---------------------------------------+------------╮
+| Type     | Signature                             | Selector   |
++===============================================================+
+| function | classificacao() view returns (string) | 0xb35a18e3 |
+|----------+---------------------------------------+------------|
+| function | emKg(uint32) pure returns (uint64)    | 0xdd192e33 |
+|----------+---------------------------------------+------------|
+| function | gravar(uint32,string) nonpayable      | 0xfe46a3b2 |
+|----------+---------------------------------------+------------|
+| function | pesoKg() view returns (uint64)        | 0x3c147d43 |
+|----------+---------------------------------------+------------|
+| function | sacas() view returns (uint32)         | 0xe1059098 |
+╰----------+---------------------------------------+------------╯
+
+[saída 0]
+$ forge test
+No files changed, compilation skipped
+
+Ran 2 tests for test/Recibos.t.sol:RecibosTest
+[PASS] test_Grava() (gas: 88935)
+[PASS] test_PesoKg() (gas: 76466)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 251.57ms (18.88ms CPU time)
+
+Ran 1 test suite in 654.97ms (251.57ms CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)
+[saída 0]
+$ forge test
+Compiling 1 files with Solc 0.8.38
+Solc 0.8.38 finished in 558.00ms
+Compiler run successful!
+
+Ran 2 tests for test/Recibos.t.sol:RecibosTest
+[FAIL: assertion failed: 320 != 302] test_Grava() (gas: 79301)
+[PASS] test_PesoKg() (gas: 76466)
+Suite result: FAILED. 1 passed; 1 failed; 0 skipped; finished in 36.51ms (35.98ms CPU time)
+
+Ran 1 test suite in 37.26ms (36.51ms CPU time): 1 tests passed, 1 failed, 0 skipped (2 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/Recibos.t.sol:RecibosTest
+[FAIL: assertion failed: 320 != 302] test_Grava() (gas: 79301)
+
+Encountered a total of 1 failing tests, 1 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger
+[saída 1]
+$ forge test -vv --match-test test_PesoKg
+Compiling 1 files with Solc 0.8.38
+Solc 0.8.38 finished in 466.22ms
+Compiler run successful!
+
+Ran 1 test for test/Recibos.t.sol:RecibosTest
+[PASS] test_PesoKg() (gas: 76466)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 559.03µs (88.80µs CPU time)
+
+Ran 1 test suite in 8.41ms (559.03µs CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+[saída 0]

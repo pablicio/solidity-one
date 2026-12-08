@@ -1,0 +1,174 @@
+$ forge create src/Recibos.sol:Recibos --unlocked --from 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 --broadcast
+Compiling 1 files with Solc 0.8.38
+Solc 0.8.38 finished in 9.10ms
+Compiler run successful!
+Deployer: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+Deployed to: 0x5FbDB2315678afecb367f032d93F642f64180aa3
+Transaction hash: 0xc375783fa61d27e644e847dd50e98859dbc03f2b2f635b7510121f8a5689f225
+[saída 0]
+$ cast send 0x5FbDB2315678afecb367f032d93F642f64180aa3 gravar(uint32,uint32,string) 452 0 tipo 2 --unlocked --from 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+Error: Failed to estimate gas: server returned an error response: error code 3: execution reverted: sacas zero, data: "0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000a7361636173207a65726f00000000000000000000000000000000000000000000": Error("sacas zero")
+[saída 1]
+$ cast send 0x5FbDB2315678afecb367f032d93F642f64180aa3 gravar(uint32,uint32,string) 452 0 tipo 2 --unlocked --from 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 --gas-limit 200000
+
+blockHash            0x65e36772226fbe2d27cbc6fb8e24a05ddc39c05e5d03930401f62e07cb11ea03
+blockNumber          2
+contractAddress      
+cumulativeGasUsed    23060
+effectiveGasPrice    880863801
+from                 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+gasUsed              23060
+logs                 []
+logsBloom            0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+root                 
+status               0 (failed)
+transactionHash      0xb4e4c637a473d4ae1ef9d52aeace494611261d48def5fc5a9aec901b988a5e03
+transactionIndex     0
+type                 2
+blobGasPrice         
+blobGasUsed          
+to                   0x5FbDB2315678afecb367f032d93F642f64180aa3
+revertReason         sacas zero, data: "0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000a7361636173207a65726f00000000000000000000000000000000000000000000"
+[saída 0]
+$ cast call 0x5FbDB2315678afecb367f032d93F642f64180aa3 existe(uint32)(bool) 452
+false
+[saída 0]
+$ cast receipt 0xb4e4c637a473d4ae1ef9d52aeace494611261d48def5fc5a9aec901b988a5e03 status
+false
+[saída 0]
+$ cast receipt 0xb4e4c637a473d4ae1ef9d52aeace494611261d48def5fc5a9aec901b988a5e03 gasUsed
+23060
+[saída 0]
+$ cast run 0xb4e4c637a473d4ae1ef9d52aeace494611261d48def5fc5a9aec901b988a5e03
+Executing previous transactions from the block.
+Traces:
+  [1152] 0x5FbDB2315678afecb367f032d93F642f64180aa3::889b3af4(00000000000000000000000000000000000000000000000000000000000001c40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000067469706f20320000000000000000000000000000000000000000000000000000)
+    └─ ← [Revert] sacas zero
+
+
+Error: Transaction failed.
+Gas used: 23060
+[saída 0]
+$ forge create src/Recibos.sol:Recibos --unlocked --from 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 --broadcast
+Compiling 1 files with Solc 0.8.38
+Solc 0.8.38 finished in 9.11ms
+Compiler run successful!
+Deployer: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+Deployed to: 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+Transaction hash: 0x7f77f306f3e5ab99a180021e3f0f9b12ff5843fd87030fce81e61b5d9b825b41
+[saída 0]
+$ cast send 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512 gravar(uint32,uint32,string) 452 320  --unlocked --from 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 --gas-limit 200000
+
+blockHash            0x8312ed1720620be4a1cc9db9f4b99058ca05c667b39c9af6ba8d24448cc97625
+blockNumber          4
+contractAddress      
+cumulativeGasUsed    67523
+effectiveGasPrice    678598904
+from                 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+gasUsed              67523
+logs                 []
+logsBloom            0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+root                 
+status               0 (failed)
+transactionHash      0x476f9b50aebba17c55abd3f0e1818a4b7f8f85c396dedf0b5bf5f60d7ddb5f21
+transactionIndex     0
+type                 2
+blobGasPrice         
+blobGasUsed          
+to                   0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+revertReason         classificacao vazia, data: "0x08c379a000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000013636c617373696669636163616f2076617a696100000000000000000000000000"
+[saída 0]
+$ cast call 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512 existe(uint32)(bool) 452
+false
+[saída 0]
+$ cast call 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512 recibo(uint32)((uint32,string,address,uint64)) 452
+(0, "", 0x0000000000000000000000000000000000000000, 0)
+[saída 0]
+$ forge create src/Recibos.sol:Recibos --unlocked --from 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 --broadcast
+Compiling 1 files with Solc 0.8.38
+Solc 0.8.38 finished in 8.44ms
+Compiler run successful!
+Deployer: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+Deployed to: 0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0
+Transaction hash: 0xd4f0963774509cf184f1c5249f7695a7e694475e7fe30801e94b304cd5c5d1d1
+[saída 0]
+$ cast send 0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0 gravar(uint32,uint32,string) 452 0 tipo 2 --unlocked --from 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+Error: Failed to estimate gas: server returned an error response: error code 3: execution reverted: custom error 0x18efb899, data: "0x18efb899"
+[saída 1]
+$ cast sig SacasZero()
+0x18efb899
+[saída 0]
+$ cast decode-error 0x18efb899 --sig SacasZero()
+[saída 0]
+$ cast decode-error 0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000a7361636173207a65726f00000000000000000000000000000000000000000000
+Error(string)
+"sacas zero"
+[saída 0]
+$ forge inspect Recibos errors
+
+╭----------------------+----------╮
+| Error                | Selector |
++=================================+
+| ClassificacaoVazia() | ab8ad5c9 |
+|----------------------+----------|
+| LoteZero()           | a0f09011 |
+|----------------------+----------|
+| SacasZero()          | 18efb899 |
+╰----------------------+----------╯
+
+[saída 0]
+$ forge test
+Compiling 21 files with Solc 0.8.38
+Solc 0.8.38 finished in 622.50ms
+Compiler run successful!
+
+Ran 4 tests for test/Recibos.t.sol:RecibosTest
+[PASS] test_GravaOLote() (gas: 111381)
+[PASS] test_LoteQueNaoVeio() (gas: 24386)
+[PASS] test_RevertClassificacaoVazia() (gas: 35463)
+[PASS] test_RevertSacasZero() (gas: 32002)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 1.04ms (691.03µs CPU time)
+
+Ran 1 test suite in 8.93ms (1.04ms CPU time): 4 tests passed, 0 failed, 0 skipped (4 total tests)
+[saída 0]
+$ forge test
+Compiling 1 files with Solc 0.8.38
+Solc 0.8.38 finished in 471.93ms
+Compiler run successful!
+
+Ran 1 test for test/Recibos.t.sol:RecibosTest
+[FAIL: SacasZero()] test_SacasZero() (gas: 29007)
+Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 527.92µs (74.00µs CPU time)
+
+Ran 1 test suite in 8.68ms (527.92µs CPU time): 0 tests passed, 1 failed, 0 skipped (1 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/Recibos.t.sol:RecibosTest
+[FAIL: SacasZero()] test_SacasZero() (gas: 29007)
+
+Encountered a total of 1 failing tests, 0 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger
+[saída 1]
+$ forge test --match-test test_RevertClassificacaoVazia -vvvv
+Compiling 1 files with Solc 0.8.38
+Solc 0.8.38 finished in 501.36ms
+Compiler run successful!
+
+Ran 1 test for test/Recibos.t.sol:RecibosTest
+[PASS] test_RevertClassificacaoVazia() (gas: 35463)
+Traces:
+  [35463] RecibosTest::test_RevertClassificacaoVazia()
+    ├─ [0] VM::expectRevert(ClassificacaoVazia())
+    │   └─ ← [Return]
+    ├─ [22590] Recibos::gravar(452, 320, "")
+    │   └─ ← [Revert] ClassificacaoVazia()
+    ├─ [2920] Recibos::existe(452) [staticcall]
+    │   └─ ← [Return] false
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 881.94µs (160.51µs CPU time)
+
+Ran 1 test suite in 8.54ms (881.94µs CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+[saída 0]

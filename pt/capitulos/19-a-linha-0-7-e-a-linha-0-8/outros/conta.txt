@@ -1,0 +1,6 @@
+uint8 pequeno = 255;
+pequeno + 1
+uint256 grande = type(uint256).max;
+grande + 1
+uint256 zero = 0;
+zero - 1

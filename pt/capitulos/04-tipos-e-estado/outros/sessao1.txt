@@ -1,0 +1,6 @@
+uint32 sacas = 320;
+sacas
+type(uint32).max
+type(uint8).max
+uint8 pequeno = 255;
+pequeno + 1

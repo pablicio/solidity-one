@@ -1,0 +1,329 @@
+$ forge test --match-contract RecibosTest --gas-report
+Compiling 21 files with Solc 0.8.38
+Solc 0.8.38 finished in 748.37ms
+Compiler run successful!
+
+Ran 19 tests for test/Recibos.t.sol:RecibosTest
+[PASS] test_AutorizarAvisa() (gas: 65266)
+[PASS] test_Caso441() (gas: 159132)
+[PASS] test_DepoisDaRetificacaoVale302() (gas: 224982)
+[PASS] test_DesautorizarFechaAPorta() (gas: 68870)
+[PASS] test_Existe() (gas: 125069)
+[PASS] test_PrimeiraConfirmacaoGrava() (gas: 132788)
+[PASS] test_QuemPublicouEACooperativa() (gas: 18431)
+[PASS] test_RetificarAvisaAntesEDepois() (gas: 152265)
+[PASS] test_RetificarUmaVez() (gas: 196558)
+[PASS] test_RevertClassificacaoVazia() (gas: 40070)
+[PASS] test_RevertLoteZero() (gas: 40216)
+[PASS] test_RevertQuandoDiverge() (gas: 150507)
+[PASS] test_RevertQuemNaoEArmazem() (gas: 41079)
+[PASS] test_RevertRetificarInexistente() (gas: 38066)
+[PASS] test_RevertRetificarSemMotivoOuSacas() (gas: 169264)
+[PASS] test_RevertSacasZero() (gas: 40245)
+[PASS] test_RevertSoCooperativaAutoriza() (gas: 36516)
+[PASS] test_SegundaConfirmacaoDevolveOMesmo() (gas: 154986)
+[PASS] test_SegundaConfirmacaoNaoAvisaDeNovo() (gas: 157533)
+Suite result: ok. 19 passed; 0 failed; 0 skipped; finished in 3.00ms (6.73ms CPU time)
+
+╭----------------------------------+-----------------+-------+--------+-------+---------╮
+| src/Recibos.sol:Recibos Contract |                 |       |        |       |         |
++=======================================================================================+
+| Deployment Cost                  | Deployment Size |       |        |       |         |
+|----------------------------------+-----------------+-------+--------+-------+---------|
+|                                0 |            7021 |       |        |       |         |
+|----------------------------------+-----------------+-------+--------+-------+---------|
+|                                  |                 |       |        |       |         |
+|----------------------------------+-----------------+-------+--------+-------+---------|
+| Function Name                    | Min             | Avg   | Median | Max   | # Calls |
+|----------------------------------+-----------------+-------+--------+-------+---------|
+| armazens                         |            2876 |  2876 |   2876 |  2876 |       2 |
+|----------------------------------+-----------------+-------+--------+-------+---------|
+| autorizar                        |           22472 | 32506 |  28973 | 46073 |       3 |
+|----------------------------------+-----------------+-------+--------+-------+---------|
+| confirmar                        |           25006 | 63124 |  35028 | 99706 |      21 |
+|----------------------------------+-----------------+-------+--------+-------+---------|
+| cooperativa                      |             373 |   373 |    373 |   373 |       1 |
+|----------------------------------+-----------------+-------+--------+-------+---------|
+| existe                           |            2959 |  2959 |   2959 |  2959 |       2 |
+|----------------------------------+-----------------+-------+--------+-------+---------|
+| recibo                           |            7514 |  7514 |   7514 |  7514 |       2 |
+|----------------------------------+-----------------+-------+--------+-------+---------|
+| retificar                        |           24955 | 28157 |  25651 | 31886 |       7 |
+|----------------------------------+-----------------+-------+--------+-------+---------|
+| totalGravados                    |            2467 |  2467 |   2467 |  2467 |       2 |
+╰----------------------------------+-----------------+-------+--------+-------+---------╯
+
+
+Ran 1 test suite in 9.34ms (3.00ms CPU time): 19 tests passed, 0 failed, 0 skipped (19 total tests)
+[saída 0]
+$ forge snapshot --match-contract RecibosTest
+Compiling 2 files with Solc 0.8.38
+Solc 0.8.38 finished in 538.34ms
+Compiler run successful!
+
+Ran 19 tests for test/Recibos.t.sol:RecibosTest
+[PASS] test_AutorizarAvisa() (gas: 65266)
+[PASS] test_Caso441() (gas: 182941)
+[PASS] test_DepoisDaRetificacaoVale302() (gas: 255543)
+[PASS] test_DesautorizarFechaAPorta() (gas: 68870)
+[PASS] test_Existe() (gas: 147029)
+[PASS] test_PrimeiraConfirmacaoGrava() (gas: 156595)
+[PASS] test_QuemPublicouEACooperativa() (gas: 18431)
+[PASS] test_RetificarAvisaAntesEDepois() (gas: 178923)
+[PASS] test_RetificarUmaVez() (gas: 225272)
+[PASS] test_RevertClassificacaoVazia() (gas: 40070)
+[PASS] test_RevertLoteZero() (gas: 40216)
+[PASS] test_RevertQuandoDiverge() (gas: 174313)
+[PASS] test_RevertQuemNaoEArmazem() (gas: 41079)
+[PASS] test_RevertRetificarInexistente() (gas: 38170)
+[PASS] test_RevertRetificarSemMotivoOuSacas() (gas: 191224)
+[PASS] test_RevertSacasZero() (gas: 40245)
+[PASS] test_RevertSoCooperativaAutoriza() (gas: 36516)
+[PASS] test_SegundaConfirmacaoDevolveOMesmo() (gas: 178795)
+[PASS] test_SegundaConfirmacaoNaoAvisaDeNovo() (gas: 181342)
+Suite result: ok. 19 passed; 0 failed; 0 skipped; finished in 2.16ms (5.04ms CPU time)
+
+Ran 1 test suite in 9.18ms (2.16ms CPU time): 19 tests passed, 0 failed, 0 skipped (19 total tests)
+[saída 0]
+$ head -5 .gas-snapshot
+RecibosTest:test_AutorizarAvisa() (gas: 65266)
+RecibosTest:test_Caso441() (gas: 182941)
+RecibosTest:test_DepoisDaRetificacaoVale302() (gas: 255543)
+RecibosTest:test_DesautorizarFechaAPorta() (gas: 68870)
+RecibosTest:test_Existe() (gas: 147029)
+[saída 0]
+$ forge snapshot --match-contract RecibosTest --diff
+Compiling 2 files with Solc 0.8.38
+Solc 0.8.38 finished in 554.17ms
+Compiler run successful!
+
+Ran 19 tests for test/Recibos.t.sol:RecibosTest
+[PASS] test_AutorizarAvisa() (gas: 65266)
+[PASS] test_Caso441() (gas: 159132)
+[PASS] test_DepoisDaRetificacaoVale302() (gas: 224982)
+[PASS] test_DesautorizarFechaAPorta() (gas: 68870)
+[PASS] test_Existe() (gas: 125069)
+[PASS] test_PrimeiraConfirmacaoGrava() (gas: 132788)
+[PASS] test_QuemPublicouEACooperativa() (gas: 18431)
+[PASS] test_RetificarAvisaAntesEDepois() (gas: 152265)
+[PASS] test_RetificarUmaVez() (gas: 196558)
+[PASS] test_RevertClassificacaoVazia() (gas: 40070)
+[PASS] test_RevertLoteZero() (gas: 40216)
+[PASS] test_RevertQuandoDiverge() (gas: 150507)
+[PASS] test_RevertQuemNaoEArmazem() (gas: 41079)
+[PASS] test_RevertRetificarInexistente() (gas: 38066)
+[PASS] test_RevertRetificarSemMotivoOuSacas() (gas: 169264)
+[PASS] test_RevertSacasZero() (gas: 40245)
+[PASS] test_RevertSoCooperativaAutoriza() (gas: 36516)
+[PASS] test_SegundaConfirmacaoDevolveOMesmo() (gas: 154986)
+[PASS] test_SegundaConfirmacaoNaoAvisaDeNovo() (gas: 157533)
+Suite result: ok. 19 passed; 0 failed; 0 skipped; finished in 2.50ms (5.41ms CPU time)
+
+Ran 1 test suite in 8.78ms (2.50ms CPU time): 19 tests passed, 0 failed, 0 skipped (19 total tests)
+━ RecibosTest::test_AutorizarAvisa() (gas: 65266 → 65266 | 0 0.000%)
+━ RecibosTest::test_DesautorizarFechaAPorta() (gas: 68870 → 68870 | 0 0.000%)
+━ RecibosTest::test_QuemPublicouEACooperativa() (gas: 18431 → 18431 | 0 0.000%)
+━ RecibosTest::test_RevertClassificacaoVazia() (gas: 40070 → 40070 | 0 0.000%)
+━ RecibosTest::test_RevertLoteZero() (gas: 40216 → 40216 | 0 0.000%)
+━ RecibosTest::test_RevertQuemNaoEArmazem() (gas: 41079 → 41079 | 0 0.000%)
+━ RecibosTest::test_RevertSacasZero() (gas: 40245 → 40245 | 0 0.000%)
+━ RecibosTest::test_RevertSoCooperativaAutoriza() (gas: 36516 → 36516 | 0 0.000%)
+↓ RecibosTest::test_RevertRetificarInexistente() (gas: 38170 → 38066 | -104 -0.272%)
+↓ RecibosTest::test_RevertRetificarSemMotivoOuSacas() (gas: 191224 → 169264 | -21960 -11.484%)
+↓ RecibosTest::test_DepoisDaRetificacaoVale302() (gas: 255543 → 224982 | -30561 -11.959%)
+↓ RecibosTest::test_RetificarUmaVez() (gas: 225272 → 196558 | -28714 -12.746%)
+↓ RecibosTest::test_Caso441() (gas: 182941 → 159132 | -23809 -13.015%)
+↓ RecibosTest::test_SegundaConfirmacaoNaoAvisaDeNovo() (gas: 181342 → 157533 | -23809 -13.129%)
+↓ RecibosTest::test_SegundaConfirmacaoDevolveOMesmo() (gas: 178795 → 154986 | -23809 -13.316%)
+↓ RecibosTest::test_RevertQuandoDiverge() (gas: 174313 → 150507 | -23806 -13.657%)
+↓ RecibosTest::test_RetificarAvisaAntesEDepois() (gas: 178923 → 152265 | -26658 -14.899%)
+↓ RecibosTest::test_Existe() (gas: 147029 → 125069 | -21960 -14.936%)
+↓ RecibosTest::test_PrimeiraConfirmacaoGrava() (gas: 156595 → 132788 | -23807 -15.203%)
+
+--------------------------------------------------------------------------------
+Total tests: 19, ↑ 0, ↓ 11, ━ 8
+Overall gas change: -248997 (-11.013%)
+[saída 0]
+$ forge snapshot --match-contract RecibosTest
+No files changed, compilation skipped
+
+Ran 19 tests for test/Recibos.t.sol:RecibosTest
+[PASS] test_AutorizarAvisa() (gas: 65266)
+[PASS] test_Caso441() (gas: 159132)
+[PASS] test_DepoisDaRetificacaoVale302() (gas: 224982)
+[PASS] test_DesautorizarFechaAPorta() (gas: 68870)
+[PASS] test_Existe() (gas: 125069)
+[PASS] test_PrimeiraConfirmacaoGrava() (gas: 132788)
+[PASS] test_QuemPublicouEACooperativa() (gas: 18431)
+[PASS] test_RetificarAvisaAntesEDepois() (gas: 152265)
+[PASS] test_RetificarUmaVez() (gas: 196558)
+[PASS] test_RevertClassificacaoVazia() (gas: 40070)
+[PASS] test_RevertLoteZero() (gas: 40216)
+[PASS] test_RevertQuandoDiverge() (gas: 150507)
+[PASS] test_RevertQuemNaoEArmazem() (gas: 41079)
+[PASS] test_RevertRetificarInexistente() (gas: 38066)
+[PASS] test_RevertRetificarSemMotivoOuSacas() (gas: 169264)
+[PASS] test_RevertSacasZero() (gas: 40245)
+[PASS] test_RevertSoCooperativaAutoriza() (gas: 36516)
+[PASS] test_SegundaConfirmacaoDevolveOMesmo() (gas: 154986)
+[PASS] test_SegundaConfirmacaoNaoAvisaDeNovo() (gas: 157533)
+Suite result: ok. 19 passed; 0 failed; 0 skipped; finished in 2.49ms (6.14ms CPU time)
+
+Ran 1 test suite in 9.30ms (2.49ms CPU time): 19 tests passed, 0 failed, 0 skipped (19 total tests)
+[saída 0]
+$ forge snapshot --match-contract RecibosTest --check
+No files changed, compilation skipped
+
+Ran 19 tests for test/Recibos.t.sol:RecibosTest
+[PASS] test_AutorizarAvisa() (gas: 65266)
+[PASS] test_Caso441() (gas: 159132)
+[PASS] test_DepoisDaRetificacaoVale302() (gas: 224982)
+[PASS] test_DesautorizarFechaAPorta() (gas: 68870)
+[PASS] test_Existe() (gas: 125069)
+[PASS] test_PrimeiraConfirmacaoGrava() (gas: 132788)
+[PASS] test_QuemPublicouEACooperativa() (gas: 18431)
+[PASS] test_RetificarAvisaAntesEDepois() (gas: 152265)
+[PASS] test_RetificarUmaVez() (gas: 196558)
+[PASS] test_RevertClassificacaoVazia() (gas: 40070)
+[PASS] test_RevertLoteZero() (gas: 40216)
+[PASS] test_RevertQuandoDiverge() (gas: 150507)
+[PASS] test_RevertQuemNaoEArmazem() (gas: 41079)
+[PASS] test_RevertRetificarInexistente() (gas: 38066)
+[PASS] test_RevertRetificarSemMotivoOuSacas() (gas: 169264)
+[PASS] test_RevertSacasZero() (gas: 40245)
+[PASS] test_RevertSoCooperativaAutoriza() (gas: 36516)
+[PASS] test_SegundaConfirmacaoDevolveOMesmo() (gas: 154986)
+[PASS] test_SegundaConfirmacaoNaoAvisaDeNovo() (gas: 157533)
+Suite result: ok. 19 passed; 0 failed; 0 skipped; finished in 2.25ms (5.22ms CPU time)
+
+Ran 1 test suite in 9.15ms (2.25ms CPU time): 19 tests passed, 0 failed, 0 skipped (19 total tests)
+[saída 0]
+$ forge build --sizes
+Compiling 23 files with Solc 0.8.38
+Solc 0.8.38 finished in 675.90ms
+Compiler run successful!
+
+╭----------+------------------+-------------------+--------------------+---------------------╮
+| Contract | Runtime Size (B) | Initcode Size (B) | Runtime Margin (B) | Initcode Margin (B) |
++============================================================================================+
+| Recibos  | 6,493            | 6,989             | 18,083             | 42,163              |
+╰----------+------------------+-------------------+--------------------+---------------------╯
+
+[saída 0]
+$ forge create src/Recibos.sol:Recibos --unlocked --from 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 --broadcast --constructor-args 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+Compiling 1 files with Solc 0.8.38
+Solc 0.8.38 finished in 16.02ms
+Compiler run successful!
+Deployer: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+Deployed to: 0x5FbDB2315678afecb367f032d93F642f64180aa3
+Transaction hash: 0x668adf4174445a1c183a7063cc2643627d250c27de98a4f98137cb02ede289c6
+[saída 0]
+$ cast estimate 0x5FbDB2315678afecb367f032d93F642f64180aa3 confirmar(uint32,uint32,string) 441 320 tipo 2 --from 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+99706
+[saída 0]
+$ cast send 0x5FbDB2315678afecb367f032d93F642f64180aa3 confirmar(uint32,uint32,string) 441 320 tipo 2 --unlocked --from 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+
+blockHash            0xbc9398e8cb6338f10c32bf9c1892f00f2dba31b3e72d67c38b22bc8456eebfab
+blockNumber          2
+contractAddress      
+cumulativeGasUsed    99706
+effectiveGasPrice    887360668
+from                 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+gasUsed              99706
+logs                 [{"address":"0x5fbdb2315678afecb367f032d93f642f64180aa3","topics":["0xa64084e3e9464a2ced1eec88bcf651097cebf1f93c7008acbad85971ce19ad24","0x00000000000000000000000000000000000000000000000000000000000001b9","0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8"],"data":"0x0000000000000000000000000000000000000000000000000000000000000140000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000067469706f20320000000000000000000000000000000000000000000000000000","blockHash":"0xbc9398e8cb6338f10c32bf9c1892f00f2dba31b3e72d67c38b22bc8456eebfab","blockNumber":"0x2","blockTimestamp":"0x6b057c45","transactionHash":"0x262b5ee8fcd83493404482bd97e9091b6b13e2aef11f515208dd9fd8ea1eaad0","transactionIndex":"0x0","logIndex":"0x0","removed":false}]
+logsBloom            0x00000000000000000002000000000000000000001000000000000000000000000080000000000000000000000000000000000001000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000840000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000000000000000040000000000000400000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000100000
+root                 
+status               1 (success)
+transactionHash      0x262b5ee8fcd83493404482bd97e9091b6b13e2aef11f515208dd9fd8ea1eaad0
+transactionIndex     0
+type                 2
+blobGasPrice         
+blobGasUsed          
+to                   0x5FbDB2315678afecb367f032d93F642f64180aa3
+[saída 0]
+$ cast send 0x5FbDB2315678afecb367f032d93F642f64180aa3 confirmar(uint32,uint32,string) 452 290 tipo 3 --unlocked --from 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+
+blockHash            0x0727375e48a0aa183fc0eb0bff8eb6d742b3f94713715214a512537e4519b960
+blockNumber          3
+contractAddress      
+cumulativeGasUsed    82606
+effectiveGasPrice    777177878
+from                 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+gasUsed              82606
+logs                 [{"address":"0x5fbdb2315678afecb367f032d93f642f64180aa3","topics":["0xa64084e3e9464a2ced1eec88bcf651097cebf1f93c7008acbad85971ce19ad24","0x00000000000000000000000000000000000000000000000000000000000001c4","0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8"],"data":"0x0000000000000000000000000000000000000000000000000000000000000122000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000067469706f20330000000000000000000000000000000000000000000000000000","blockHash":"0x0727375e48a0aa183fc0eb0bff8eb6d742b3f94713715214a512537e4519b960","blockNumber":"0x3","blockTimestamp":"0x6b057c47","transactionHash":"0x4001ea1978376898cf2791ac4deebb6d8ed6bd3b6d3d31f1a2ac5487132955b3","transactionIndex":"0x0","logIndex":"0x0","removed":false}]
+logsBloom            0x00000000000000000002000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000020000000040000000000000000000000000000000000000000000000000000000840000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000000000200000000000000000000000800000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000100000
+root                 
+status               1 (success)
+transactionHash      0x4001ea1978376898cf2791ac4deebb6d8ed6bd3b6d3d31f1a2ac5487132955b3
+transactionIndex     0
+type                 2
+blobGasPrice         
+blobGasUsed          
+to                   0x5FbDB2315678afecb367f032d93F642f64180aa3
+[saída 0]
+$ cast send 0x5FbDB2315678afecb367f032d93F642f64180aa3 confirmar(uint32,uint32,string) 441 320 tipo 2 --unlocked --from 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+
+blockHash            0xb58569273a13938d180ad3b63eb0c8952bb251fda6d5b0192230db97b72eb926
+blockNumber          4
+contractAddress      
+cumulativeGasUsed    35028
+effectiveGasPrice    680565640
+from                 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+gasUsed              35028
+logs                 [{"address":"0x5fbdb2315678afecb367f032d93f642f64180aa3","topics":["0x393ff7f13e631c3f25917a477321dc8816916aa57d0e1815bb03140ce9560aff","0x00000000000000000000000000000000000000000000000000000000000001b9","0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8"],"data":"0x","blockHash":"0xb58569273a13938d180ad3b63eb0c8952bb251fda6d5b0192230db97b72eb926","blockNumber":"0x4","blockTimestamp":"0x6b057c49","transactionHash":"0xcb79fe8d446e0e0aff4e3119e458f30a7c0aaab59ad4f171e64d84aec5bf7137","transactionIndex":"0x0","logIndex":"0x0","removed":false}]
+logsBloom            0x08000000000000000002000000000000000000001000000000000000000400000080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000840000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000004000000000000000000040000000000000400000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000
+root                 
+status               1 (success)
+transactionHash      0xcb79fe8d446e0e0aff4e3119e458f30a7c0aaab59ad4f171e64d84aec5bf7137
+transactionIndex     0
+type                 2
+blobGasPrice         
+blobGasUsed          
+to                   0x5FbDB2315678afecb367f032d93F642f64180aa3
+[saída 0]
+$ cast send 0x5FbDB2315678afecb367f032d93F642f64180aa3 confirmar(uint32,uint32,string) 458 310 tipo 2 bebida dura e peneira 17 --unlocked --from 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+
+blockHash            0x8a4c83ed2671a5f3568bd9838d0f674c2af78e07fe61608b4803ec2409778214
+blockNumber          5
+contractAddress      
+cumulativeGasUsed    82906
+effectiveGasPrice    595693593
+from                 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+gasUsed              82906
+logs                 [{"address":"0x5fbdb2315678afecb367f032d93f642f64180aa3","topics":["0xa64084e3e9464a2ced1eec88bcf651097cebf1f93c7008acbad85971ce19ad24","0x00000000000000000000000000000000000000000000000000000000000001ca","0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8"],"data":"0x00000000000000000000000000000000000000000000000000000000000001360000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000001f7469706f203220626562696461206475726120652070656e6569726120313700","blockHash":"0x8a4c83ed2671a5f3568bd9838d0f674c2af78e07fe61608b4803ec2409778214","blockNumber":"0x5","blockTimestamp":"0x6b057c4b","transactionHash":"0xbeb0a1a757c6146769200ac818f4bc36fdcaa124334e08a8e79a8039cf472a6e","transactionIndex":"0x0","logIndex":"0x0","removed":false}]
+logsBloom            0x00000000000000000002400000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000840000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000800000000100000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000100000
+root                 
+status               1 (success)
+transactionHash      0xbeb0a1a757c6146769200ac818f4bc36fdcaa124334e08a8e79a8039cf472a6e
+transactionIndex     0
+type                 2
+blobGasPrice         
+blobGasUsed          
+to                   0x5FbDB2315678afecb367f032d93F642f64180aa3
+[saída 0]
+$ cast send 0x5FbDB2315678afecb367f032d93F642f64180aa3 retificar(uint32,uint32,string) 452 288 umidade --unlocked --from 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+
+blockHash            0x89297860dae749ab3614e9dcf2818de81232aecd19ec8bb0b4cb276b3f8b9bb2
+blockNumber          6
+contractAddress      
+cumulativeGasUsed    31790
+effectiveGasPrice    521643449
+from                 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+gasUsed              31790
+logs                 [{"address":"0x5fbdb2315678afecb367f032d93f642f64180aa3","topics":["0xefd90f9725e0f9f430cbe0cc7d7c2d0fe9c6db5fd954cdb77cc292047563d8bf","0x00000000000000000000000000000000000000000000000000000000000001c4"],"data":"0x0000000000000000000000000000000000000000000000000000000000000122000000000000000000000000000000000000000000000000000000000000012000000000000000000000000000000000000000000000000000000000000000600000000000000000000000000000000000000000000000000000000000000007756d696461646500000000000000000000000000000000000000000000000000","blockHash":"0x89297860dae749ab3614e9dcf2818de81232aecd19ec8bb0b4cb276b3f8b9bb2","blockNumber":"0x6","blockTimestamp":"0x6b057c4d","transactionHash":"0x3bc6b08f466af1fad51045982c87ca7154802b05d169cdf96b77a04af72a21ea","transactionIndex":"0x0","logIndex":"0x0","removed":false}]
+logsBloom            0x00000000000000000000000000000000000000000000000004000000000000000000000000000000000000000008000000000000000010000000000000000000000000000000040000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000000000200000000000000000000000800000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+root                 
+status               1 (success)
+transactionHash      0x3bc6b08f466af1fad51045982c87ca7154802b05d169cdf96b77a04af72a21ea
+transactionIndex     0
+type                 2
+blobGasPrice         
+blobGasUsed          
+to                   0x5FbDB2315678afecb367f032d93F642f64180aa3
+[saída 0]
+$ cast gas-price
+1456576210
+[saída 0]
+$ cast to-unit 99706000000000 ether
+0.000099706000000000
+[saída 0]

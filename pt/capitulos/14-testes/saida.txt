@@ -1,0 +1,377 @@
+$ forge test --match-test test_Caso441 -vvvv
+Compiling 21 files with Solc 0.8.38
+Solc 0.8.38 finished in 630.36ms
+Compiler run successful with warnings:
+Warning (2018): Function state mutability can be restricted to view
+   --> test/Recibos.t.sol:203:5:
+    |
+203 |     function _avisos(bytes32 topico)
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+Ran 1 test for test/Recibos.t.sol:RecibosTest
+[FAIL: assertion failed: 0 != 1] test_Caso441() (gas: 183957)
+Traces:
+  [14090] RecibosTest::setUp()
+    ├─ [0] VM::prank(cooperativa: [0x8299f725Ca7C824C37B2988A3A6B6c7fF0B18F90])
+    │   └─ ← [Return]
+    ├─ [0] VM::deployCode("src/Recibos.sol:Recibos", 0x000000000000000000000000c41c3bea0e5b8ec9448f15bb208d6b153fb0ba3d)
+    │   ├─ [1491948] → new Recibos@0xe1733795a0b2d5311107C4622c72aa1308b05F37
+    │   │   ├─ emit ArmazemAutorizado(armazem: ezequiel: [0xc41c3bEa0e5B8Ec9448f15bb208d6B153fb0ba3d], autorizado: true)
+    │   │   └─ ← [Return] 6533 bytes of code
+    │   └─ ← [Return] Recibos: [0xe1733795a0b2d5311107C4622c72aa1308b05F37]
+    └─ ← [Stop]
+
+  [183957] RecibosTest::test_Caso441()
+    ├─ [0] VM::recordLogs()
+    │   └─ ← [Return]
+    ├─ [0] VM::startPrank(ezequiel: [0xc41c3bEa0e5B8Ec9448f15bb208d6B153fb0ba3d])
+    │   └─ ← [Return]
+    ├─ [121562] Recibos::confirmar(441, 320, "tipo 2")
+    │   ├─ emit ReciboGravado(lote: 441, sacas: 320, classificacao: "tipo 2", armazem: ezequiel: [0xc41c3bEa0e5B8Ec9448f15bb208d6B153fb0ba3d])
+    │   └─ ← [Return] Recibo({ sacas: 320, classificacao: "tipo 2", armazem: 0xc41c3bEa0e5B8Ec9448f15bb208d6B153fb0ba3d, gravadoEm: 1, estado: 1 })
+    ├─ [36981] Recibos::confirmar(441, 320, "tipo 2")
+    │   ├─ emit ConfirmacaoRepetida(lote: 441, armazem: ezequiel: [0xc41c3bEa0e5B8Ec9448f15bb208d6B153fb0ba3d])
+    │   └─ ← [Return] Recibo({ sacas: 320, classificacao: "tipo 2", armazem: 0xc41c3bEa0e5B8Ec9448f15bb208d6B153fb0ba3d, gravadoEm: 1, estado: 1 })
+    ├─ [0] VM::stopPrank()
+    │   └─ ← [Return]
+    ├─ [0] VM::getRecordedLogs() [staticcall]
+    │   └─ ← [Return] [([0xa64084e3e9464a2ced1eec88bcf651097cebf1f93c7008acbad85971ce19ad24, 0x00000000000000000000000000000000000000000000000000000000000001b9, 0x000000000000000000000000c41c3bea0e5b8ec9448f15bb208d6b153fb0ba3d], 0x0000000000000000000000000000000000000000000000000000000000000140000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000067469706f20320000000000000000000000000000000000000000000000000000, 0xe1733795a0b2d5311107C4622c72aa1308b05F37), ([0x393ff7f13e631c3f25917a477321dc8816916aa57d0e1815bb03140ce9560aff, 0x00000000000000000000000000000000000000000000000000000000000001b9, 0x000000000000000000000000c41c3bea0e5b8ec9448f15bb208d6b153fb0ba3d], 0x, 0xe1733795a0b2d5311107C4622c72aa1308b05F37)]
+    ├─ [0] VM::getRecordedLogs() [staticcall]
+    │   └─ ← [Return] []
+    ├─ [0] VM::assertEq(0, 1) [staticcall]
+    │   └─ ← [Revert] assertion failed: 0 != 1
+    └─ ← [Revert] assertion failed: 0 != 1
+
+Backtrace:
+  at VM.assertEq
+  at RecibosTest.test_Caso441
+
+Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 1.35ms (333.52µs CPU time)
+
+Ran 1 test suite in 13.78ms (1.35ms CPU time): 0 tests passed, 1 failed, 0 skipped (1 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/Recibos.t.sol:RecibosTest
+[FAIL: assertion failed: 0 != 1] test_Caso441() (gas: 183957)
+
+Encountered a total of 1 failing tests, 0 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger
+[saída 1]
+$ forge test
+Compiling 1 files with Solc 0.8.38
+Solc 0.8.38 finished in 514.43ms
+Compiler run successful!
+
+Ran 19 tests for test/Recibos.t.sol:RecibosTest
+[PASS] test_AutorizarAvisa() (gas: 65266)
+[PASS] test_Caso441() (gas: 182941)
+[PASS] test_DepoisDaRetificacaoVale302() (gas: 255543)
+[PASS] test_DesautorizarFechaAPorta() (gas: 68870)
+[PASS] test_Existe() (gas: 147029)
+[PASS] test_PrimeiraConfirmacaoGrava() (gas: 156595)
+[PASS] test_QuemPublicouEACooperativa() (gas: 18431)
+[PASS] test_RetificarAvisaAntesEDepois() (gas: 178923)
+[PASS] test_RetificarUmaVez() (gas: 225272)
+[PASS] test_RevertClassificacaoVazia() (gas: 40070)
+[PASS] test_RevertLoteZero() (gas: 40216)
+[PASS] test_RevertQuandoDiverge() (gas: 174313)
+[PASS] test_RevertQuemNaoEArmazem() (gas: 41079)
+[PASS] test_RevertRetificarInexistente() (gas: 38170)
+[PASS] test_RevertRetificarSemMotivoOuSacas() (gas: 191224)
+[PASS] test_RevertSacasZero() (gas: 40245)
+[PASS] test_RevertSoCooperativaAutoriza() (gas: 36516)
+[PASS] test_SegundaConfirmacaoDevolveOMesmo() (gas: 178795)
+[PASS] test_SegundaConfirmacaoNaoAvisaDeNovo() (gas: 181342)
+Suite result: ok. 19 passed; 0 failed; 0 skipped; finished in 2.54ms (5.89ms CPU time)
+
+Ran 1 test suite in 9.48ms (2.54ms CPU time): 19 tests passed, 0 failed, 0 skipped (19 total tests)
+[saída 0]
+$ forge test --match-test test_Caso441 -vvvv
+No files changed, compilation skipped
+
+Ran 1 test for test/Recibos.t.sol:RecibosTest
+[PASS] test_Caso441() (gas: 182941)
+Traces:
+  [182941] RecibosTest::test_Caso441()
+    ├─ [0] VM::recordLogs()
+    │   └─ ← [Return]
+    ├─ [0] VM::startPrank(ezequiel: [0xc41c3bEa0e5B8Ec9448f15bb208d6B153fb0ba3d])
+    │   └─ ← [Return]
+    ├─ [121562] Recibos::confirmar(441, 320, "tipo 2")
+    │   ├─ emit ReciboGravado(lote: 441, sacas: 320, classificacao: "tipo 2", armazem: ezequiel: [0xc41c3bEa0e5B8Ec9448f15bb208d6B153fb0ba3d])
+    │   └─ ← [Return] Recibo({ sacas: 320, classificacao: "tipo 2", armazem: 0xc41c3bEa0e5B8Ec9448f15bb208d6B153fb0ba3d, gravadoEm: 1, estado: 1 })
+    ├─ [36981] Recibos::confirmar(441, 320, "tipo 2")
+    │   ├─ emit ConfirmacaoRepetida(lote: 441, armazem: ezequiel: [0xc41c3bEa0e5B8Ec9448f15bb208d6B153fb0ba3d])
+    │   └─ ← [Return] Recibo({ sacas: 320, classificacao: "tipo 2", armazem: 0xc41c3bEa0e5B8Ec9448f15bb208d6B153fb0ba3d, gravadoEm: 1, estado: 1 })
+    ├─ [0] VM::stopPrank()
+    │   └─ ← [Return]
+    ├─ [0] VM::getRecordedLogs() [staticcall]
+    │   └─ ← [Return] [([0xa64084e3e9464a2ced1eec88bcf651097cebf1f93c7008acbad85971ce19ad24, 0x00000000000000000000000000000000000000000000000000000000000001b9, 0x000000000000000000000000c41c3bea0e5b8ec9448f15bb208d6b153fb0ba3d], 0x0000000000000000000000000000000000000000000000000000000000000140000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000067469706f20320000000000000000000000000000000000000000000000000000, 0xe1733795a0b2d5311107C4622c72aa1308b05F37), ([0x393ff7f13e631c3f25917a477321dc8816916aa57d0e1815bb03140ce9560aff, 0x00000000000000000000000000000000000000000000000000000000000001b9, 0x000000000000000000000000c41c3bea0e5b8ec9448f15bb208d6b153fb0ba3d], 0x, 0xe1733795a0b2d5311107C4622c72aa1308b05F37)]
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.23ms (268.72µs CPU time)
+
+Ran 1 test suite in 8.76ms (1.23ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+[saída 0]
+$ forge coverage
+Warning: optimizer settings and `viaIR` have been disabled for accurate coverage reports.
+If you encounter "stack too deep" errors, consider using `--ir-minimum` which enables `viaIR` with minimum optimization resolving most of the errors.
+See more: https://book.getfoundry.sh/guides/best-practices/stack-too-deep
+Compiling 21 files with Solc 0.8.38
+Solc 0.8.38 finished in 618.24ms
+Compiler run successful!
+Analysing contracts...
+Running tests...
+
+Ran 15 tests for test/Recibos.t.sol:RecibosTest
+[PASS] test_AutorizarAvisa() (gas: 65266)
+[PASS] test_Caso441() (gas: 182941)
+[PASS] test_DepoisDaRetificacaoVale302() (gas: 255543)
+[PASS] test_DesautorizarFechaAPorta() (gas: 68870)
+[PASS] test_PrimeiraConfirmacaoGrava() (gas: 156595)
+[PASS] test_QuemPublicouEACooperativa() (gas: 18431)
+[PASS] test_RetificarAvisaAntesEDepois() (gas: 178945)
+[PASS] test_RetificarUmaVez() (gas: 225294)
+[PASS] test_RevertQuandoDiverge() (gas: 174268)
+[PASS] test_RevertQuemNaoEArmazem() (gas: 41101)
+[PASS] test_RevertRetificarInexistente() (gas: 38192)
+[PASS] test_RevertSacasZero() (gas: 40178)
+[PASS] test_RevertSoCooperativaAutoriza() (gas: 36516)
+[PASS] test_SegundaConfirmacaoDevolveOMesmo() (gas: 178817)
+[PASS] test_SegundaConfirmacaoNaoAvisaDeNovo() (gas: 181277)
+Suite result: ok. 15 passed; 0 failed; 0 skipped; finished in 3.04ms (11.33ms CPU time)
+
+Ran 1 test suite in 9.80ms (3.04ms CPU time): 15 tests passed, 0 failed, 0 skipped (15 total tests)
+
+╭-----------------+----------------+----------------+----------------+--------------╮
+| File            | % Lines        | % Statements   | % Branches     | % Funcs      |
++===================================================================================+
+| src/Recibos.sol | 96.00% (48/50) | 95.56% (43/45) | 73.33% (11/15) | 88.89% (8/9) |
+|-----------------+----------------+----------------+----------------+--------------|
+| Total           | 96.00% (48/50) | 95.56% (43/45) | 73.33% (11/15) | 88.89% (8/9) |
+╰-----------------+----------------+----------------+----------------+--------------╯
+[saída 0]
+$ sh -c forge coverage --report debug 2>/dev/null | grep -v IC | grep hits..0
+- Branch (branch: 2, path: 0) (location: (source ID: 20, lines: 93..94, bytes: 2048..2078), hits: 0) -> "require(lote != 0, LoteZero())"
+- Branch (branch: 4, path: 0) (location: (source ID: 20, lines: 95..99, bytes: 2130..2227), hits: 0) -> "require(\n            bytes(class...  ClassificacaoVazia()\n        )"
+- Branch (branch: 7, path: 0) (location: (source ID: 20, lines: 131..132, bytes: 3181..3213), hits: 0) -> "require(sacas != 0, SacasZero())"
+- Branch (branch: 8, path: 0) (location: (source ID: 20, lines: 132..133, bytes: 3223..3272), hits: 0) -> "require(bytes(motivo).length != 0, MotivoVazio())"
+- Line (location: (source ID: 20, lines: 149..156, bytes: 3579..3731), hits: 0) -> "function existe(uint32 lote)\n   ...ado != Estado.Inexistente;\n    }"
+- Function "existe" (location: (source ID: 20, lines: 149..156, bytes: 3579..3731), hits: 0) -> "function existe(uint32 lote)\n   ...ado != Estado.Inexistente;\n    }"
+- Line (location: (source ID: 20, lines: 154..155, bytes: 3675..3724), hits: 0) -> "return recibos[lote].estado != Estado.Inexistente"
+- Statement (location: (source ID: 20, lines: 154..155, bytes: 3675..3724), hits: 0) -> "return recibos[lote].estado != Estado.Inexistente"
+- Statement (location: (source ID: 20, lines: 154..155, bytes: 3682..3724), hits: 0) -> "recibos[lote].estado != Estado.Inexistente"
+[saída 0]
+$ forge test
+Compiling 1 files with Solc 0.8.38
+Solc 0.8.38 finished in 14.88ms
+Compiler run successful!
+
+Ran 19 tests for test/Recibos.t.sol:RecibosTest
+[PASS] test_AutorizarAvisa() (gas: 65266)
+[PASS] test_Caso441() (gas: 181821)
+[FAIL: next call did not revert as expected] test_DepoisDaRetificacaoVale302() (gas: 253182)
+[PASS] test_DesautorizarFechaAPorta() (gas: 68870)
+[PASS] test_Existe() (gas: 147029)
+[PASS] test_PrimeiraConfirmacaoGrava() (gas: 156595)
+[PASS] test_QuemPublicouEACooperativa() (gas: 18431)
+[PASS] test_RetificarAvisaAntesEDepois() (gas: 178923)
+[PASS] test_RetificarUmaVez() (gas: 225272)
+[PASS] test_RevertClassificacaoVazia() (gas: 40070)
+[PASS] test_RevertLoteZero() (gas: 40216)
+[FAIL: next call did not revert as expected] test_RevertQuandoDiverge() (gas: 173088)
+[PASS] test_RevertQuemNaoEArmazem() (gas: 41079)
+[PASS] test_RevertRetificarInexistente() (gas: 38170)
+[PASS] test_RevertRetificarSemMotivoOuSacas() (gas: 191224)
+[PASS] test_RevertSacasZero() (gas: 40245)
+[PASS] test_RevertSoCooperativaAutoriza() (gas: 36516)
+[PASS] test_SegundaConfirmacaoDevolveOMesmo() (gas: 177675)
+[PASS] test_SegundaConfirmacaoNaoAvisaDeNovo() (gas: 180222)
+Suite result: FAILED. 17 passed; 2 failed; 0 skipped; finished in 2.31ms (5.89ms CPU time)
+
+Ran 1 test suite in 9.13ms (2.31ms CPU time): 17 tests passed, 2 failed, 0 skipped (19 total tests)
+
+Failing tests:
+Encountered 2 failing tests in test/Recibos.t.sol:RecibosTest
+[FAIL: next call did not revert as expected] test_DepoisDaRetificacaoVale302() (gas: 253182)
+[FAIL: next call did not revert as expected] test_RevertQuandoDiverge() (gas: 173088)
+
+Encountered a total of 2 failing tests, 17 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 2 failed tests
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger
+[saída 1]
+$ forge test
+Compiling 1 files with Solc 0.8.38
+Solc 0.8.38 finished in 15.38ms
+Compiler run successful!
+
+Ran 19 tests for test/Recibos.t.sol:RecibosTest
+[PASS] test_AutorizarAvisa() (gas: 65266)
+[FAIL: assertion failed: 0 != 1] test_Caso441() (gas: 178751)
+[PASS] test_DepoisDaRetificacaoVale302() (gas: 253999)
+[PASS] test_DesautorizarFechaAPorta() (gas: 68870)
+[PASS] test_Existe() (gas: 147029)
+[PASS] test_PrimeiraConfirmacaoGrava() (gas: 156595)
+[PASS] test_QuemPublicouEACooperativa() (gas: 18431)
+[PASS] test_RetificarAvisaAntesEDepois() (gas: 178923)
+[PASS] test_RetificarUmaVez() (gas: 225272)
+[PASS] test_RevertClassificacaoVazia() (gas: 40070)
+[PASS] test_RevertLoteZero() (gas: 40216)
+[PASS] test_RevertQuandoDiverge() (gas: 174313)
+[PASS] test_RevertQuemNaoEArmazem() (gas: 41079)
+[PASS] test_RevertRetificarInexistente() (gas: 38170)
+[PASS] test_RevertRetificarSemMotivoOuSacas() (gas: 191224)
+[PASS] test_RevertSacasZero() (gas: 40245)
+[PASS] test_RevertSoCooperativaAutoriza() (gas: 36516)
+[PASS] test_SegundaConfirmacaoDevolveOMesmo() (gas: 177251)
+[FAIL: log != expected log] test_SegundaConfirmacaoNaoAvisaDeNovo() (gas: 173796)
+Suite result: FAILED. 17 passed; 2 failed; 0 skipped; finished in 2.65ms (9.97ms CPU time)
+
+Ran 1 test suite in 9.94ms (2.65ms CPU time): 17 tests passed, 2 failed, 0 skipped (19 total tests)
+
+Failing tests:
+Encountered 2 failing tests in test/Recibos.t.sol:RecibosTest
+[FAIL: assertion failed: 0 != 1] test_Caso441() (gas: 178751)
+[FAIL: log != expected log] test_SegundaConfirmacaoNaoAvisaDeNovo() (gas: 173796)
+
+Encountered a total of 2 failing tests, 17 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 2 failed tests
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger
+[saída 1]
+$ forge test
+Compiling 21 files with Solc 0.8.38
+Solc 0.8.38 finished in 557.01ms
+Compiler run successful!
+
+Ran 1 test for test/Fraco.t.sol:RecibosTest
+[PASS] test_SegundaConfirmacao() (gas: 174865)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 796.24µs (179.91µs CPU time)
+
+Ran 1 test suite in 8.90ms (796.24µs CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+[saída 0]
+$ forge test
+Compiling 1 files with Solc 0.8.38
+Solc 0.8.38 finished in 14.66ms
+Compiler run successful!
+
+Ran 1 test for test/Fraco.t.sol:RecibosTest
+[PASS] test_SegundaConfirmacao() (gas: 173745)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 797.54µs (173.91µs CPU time)
+
+Ran 1 test suite in 8.76ms (797.54µs CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+[saída 0]
+$ forge coverage --report summary
+Warning: optimizer settings and `viaIR` have been disabled for accurate coverage reports.
+If you encounter "stack too deep" errors, consider using `--ir-minimum` which enables `viaIR` with minimum optimization resolving most of the errors.
+See more: https://book.getfoundry.sh/guides/best-practices/stack-too-deep
+Compiling 21 files with Solc 0.8.38
+Solc 0.8.38 finished in 553.35ms
+Compiler run successful!
+Analysing contracts...
+Running tests...
+
+Ran 1 test for test/Fraco.t.sol:RecibosTest
+[PASS] test_SegundaConfirmacao() (gas: 174865)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.49ms (536.93µs CPU time)
+
+Ran 1 test suite in 9.45ms (1.49ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+
+╭-----------------+----------------+----------------+---------------+--------------╮
+| File            | % Lines        | % Statements   | % Branches    | % Funcs      |
++==================================================================================+
+| src/Recibos.sol | 56.00% (28/50) | 60.00% (27/45) | 26.67% (4/15) | 44.44% (4/9) |
+|-----------------+----------------+----------------+---------------+--------------|
+| Total           | 56.00% (28/50) | 60.00% (27/45) | 26.67% (4/15) | 44.44% (4/9) |
+╰-----------------+----------------+----------------+---------------+--------------╯
+[saída 0]
+$ forge test --match-contract ConsoleTest -vv
+Compiling 21 files with Solc 0.8.38
+Solc 0.8.38 finished in 681.02ms
+Compiler run successful!
+
+Ran 1 test for test/Console.t.sol:ConsoleTest
+[PASS] test_Olha() (gas: 152566)
+Logs:
+  sacas 320
+  armazem 0xc41c3bEa0e5B8Ec9448f15bb208d6B153fb0ba3d
+  total 1
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.36ms (241.11µs CPU time)
+
+Ran 1 test suite in 9.18ms (1.36ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+[saída 0]
+$ forge test --list
+Compiling 21 files with Solc 0.8.38
+Solc 0.8.38 finished in 500.37ms
+[2m2026-11-27T22:55:13.572195Z[0m [31mERROR[0m [2mfoundry_compilers_artifacts_solc::sources[0m[2m:[0m [3merror[0m[2m=[0m"/home/clara/cerrado/test/Console.t.sol": No such file or directory (os error 2)
+Compiler run successful!
+test/Recibos.t.sol
+  RecibosTest
+    test_AutorizarAvisa
+    test_Caso441
+    test_DepoisDaRetificacaoVale302
+    test_DesautorizarFechaAPorta
+    test_Existe
+    test_PrimeiraConfirmacaoGrava
+    test_QuemPublicouEACooperativa
+    test_RetificarAvisaAntesEDepois
+    test_RetificarUmaVez
+    test_RevertClassificacaoVazia
+    test_RevertLoteZero
+    test_RevertQuandoDiverge
+    test_RevertQuemNaoEArmazem
+    test_RevertRetificarInexistente
+    test_RevertRetificarSemMotivoOuSacas
+    test_RevertSacasZero
+    test_RevertSoCooperativaAutoriza
+    test_SegundaConfirmacaoDevolveOMesmo
+    test_SegundaConfirmacaoNaoAvisaDeNovo
+
+[saída 0]
+$ forge coverage --report summary
+Warning: optimizer settings and `viaIR` have been disabled for accurate coverage reports.
+If you encounter "stack too deep" errors, consider using `--ir-minimum` which enables `viaIR` with minimum optimization resolving most of the errors.
+See more: https://book.getfoundry.sh/guides/best-practices/stack-too-deep
+Compiling 21 files with Solc 0.8.38
+Solc 0.8.38 finished in 693.61ms
+Compiler run successful!
+Analysing contracts...
+Running tests...
+
+Ran 19 tests for test/Recibos.t.sol:RecibosTest
+[PASS] test_AutorizarAvisa() (gas: 65266)
+[PASS] test_Caso441() (gas: 182941)
+[PASS] test_DepoisDaRetificacaoVale302() (gas: 255543)
+[PASS] test_DesautorizarFechaAPorta() (gas: 68870)
+[PASS] test_Existe() (gas: 147029)
+[PASS] test_PrimeiraConfirmacaoGrava() (gas: 156595)
+[PASS] test_QuemPublicouEACooperativa() (gas: 18431)
+[PASS] test_RetificarAvisaAntesEDepois() (gas: 178923)
+[PASS] test_RetificarUmaVez() (gas: 225272)
+[PASS] test_RevertClassificacaoVazia() (gas: 40070)
+[PASS] test_RevertLoteZero() (gas: 40216)
+[PASS] test_RevertQuandoDiverge() (gas: 174313)
+[PASS] test_RevertQuemNaoEArmazem() (gas: 41079)
+[PASS] test_RevertRetificarInexistente() (gas: 38170)
+[PASS] test_RevertRetificarSemMotivoOuSacas() (gas: 191224)
+[PASS] test_RevertSacasZero() (gas: 40245)
+[PASS] test_RevertSoCooperativaAutoriza() (gas: 36516)
+[PASS] test_SegundaConfirmacaoDevolveOMesmo() (gas: 178795)
+[PASS] test_SegundaConfirmacaoNaoAvisaDeNovo() (gas: 181342)
+Suite result: ok. 19 passed; 0 failed; 0 skipped; finished in 5.23ms (28.05ms CPU time)
+
+Ran 1 test suite in 11.51ms (5.23ms CPU time): 19 tests passed, 0 failed, 0 skipped (19 total tests)
+
+╭-----------------+-----------------+-----------------+-----------------+---------------╮
+| File            | % Lines         | % Statements    | % Branches      | % Funcs       |
++=======================================================================================+
+| src/Recibos.sol | 100.00% (50/50) | 100.00% (45/45) | 100.00% (15/15) | 100.00% (9/9) |
+|-----------------+-----------------+-----------------+-----------------+---------------|
+| Total           | 100.00% (50/50) | 100.00% (45/45) | 100.00% (15/15) | 100.00% (9/9) |
+╰-----------------+-----------------+-----------------+-----------------+---------------╯
+[saída 0]

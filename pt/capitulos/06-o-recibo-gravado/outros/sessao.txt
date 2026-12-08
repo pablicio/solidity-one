@@ -1,0 +1,5 @@
+uint32[] memory sacas = new uint32[](2);
+sacas[0] = 320;
+uint32[] memory outra = sacas;
+outra[0] = 302;
+sacas[0]

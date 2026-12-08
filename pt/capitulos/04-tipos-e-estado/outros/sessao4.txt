@@ -1,0 +1,7 @@
+uint32 sacas = 320;
+uint64 kg = sacas * 60;
+kg
+uint8 pequeno = 200;
+uint32 grande = pequeno;
+grande
+uint8 de_volta = grande;

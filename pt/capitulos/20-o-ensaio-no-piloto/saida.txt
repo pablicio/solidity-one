@@ -1,0 +1,203 @@
+warning: adding embedded git repository: lib/forge-std
+hint: You've added another git repository inside your current repository.
+hint: Clones of the outer repository will not contain the contents of
+hint: the embedded repository and will not know how to obtain it.
+hint: If you meant to add a submodule, use:
+hint: 
+hint: 	git submodule add <url> lib/forge-std
+hint: 
+hint: If you added this path by mistake, you can remove it from the
+hint: index with:
+hint: 
+hint: 	git rm --cached lib/forge-std
+hint: 
+hint: See "git help submodule" for more information.
+$ forge create src/Recibos.sol:Recibos --unlocked --from 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 --broadcast --constructor-args 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+Compiling 2 files with Solc 0.8.38
+Solc 0.8.38 finished in 17.85ms
+Compiler run successful!
+Deployer: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+Deployed to: 0x5FbDB2315678afecb367f032d93F642f64180aa3
+Transaction hash: 0x532e30989177b85de0386bb8b519d6b9c9b30431f0b7f9923a6f9ebd59d03504
+[saída 0]
+$ cast send 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512 confirmar(uint32,uint32,string) 452 290 tipo 3 --unlocked --from 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+
+blockHash            0x5d1a41609ca84fb231ebefedc87b1dec839ffeb2bb92abf6b9cfc66ba3a09b8c
+blockNumber          2
+contractAddress      
+cumulativeGasUsed    23120
+effectiveGasPrice    887360668
+from                 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+gasUsed              23120
+logs                 []
+logsBloom            0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+root                 
+status               1 (success)
+transactionHash      0xc9dfb71a9fe8ffdec694321708b5220d18de771654e78f86edb18719cada9b97
+transactionIndex     0
+type                 2
+blobGasPrice         
+blobGasUsed          
+to                   0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+[saída 0]
+$ cast code 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+0x
+[saída 0]
+$ cast compute-address 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 --nonce 0
+0x5FbDB2315678afecb367f032d93F642f64180aa3
+[saída 0]
+$ cast compute-address 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 --nonce 1
+0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+[saída 0]
+$ cat script/Implanta.s.sol
+// SPDX-License-Identifier: MIT
+pragma solidity 0.8.38;
+
+import {Script} from "forge-std/Script.sol";
+import {Recibos} from "../src/Recibos.sol";
+
+/// Publica o Recibos na cadeia do piloto. Quem assina a
+/// transação é a cooperativa; o armazém vem do ambiente.
+contract Implanta is Script {
+    function run() external returns (Recibos r) {
+        address armazem = vm.envAddress("ARMAZEM");
+        vm.startBroadcast();
+        r = new Recibos(armazem);
+        vm.stopBroadcast();
+    }
+}
+[saída 0]
+$ forge script script/Implanta.s.sol --rpc-url piloto --unlocked --sender 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+Compiling 18 files with Solc 0.8.38
+Solc 0.8.38 finished in 569.21ms
+Compiler run successful!
+Script ran successfully.
+
+== Return ==
+r: contract Recibos 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+
+## Setting up 1 EVM.
+
+==========================
+
+Chain 31337
+
+Estimated max fee per gas: 1.774721335 gwei
+Estimated base fee per gas: 0.887360667 gwei
+Estimated max priority fee per gas: 0.000000001 gwei
+
+Estimated total gas used for script: 1928264
+
+Estimated amount required: 0.00342213126031244 ETH
+
+==========================
+
+SIMULATION COMPLETE. To broadcast these transactions, add --broadcast and wallet configuration(s) to the previous command. See forge script --help for more.
+
+Transactions saved to: /home/clara/cerrado/broadcast/Implanta.s.sol/31337/dry-run/run-latest.json
+
+Sensitive values saved to: /home/clara/cerrado/cache/Implanta.s.sol/31337/dry-run/run-latest.json
+
+[saída 0]
+$ cast block-number
+2
+[saída 0]
+$ forge script script/Implanta.s.sol --rpc-url piloto --broadcast --unlocked --sender 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+No files changed, compilation skipped
+Script ran successfully.
+
+== Return ==
+r: contract Recibos 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+
+## Setting up 1 EVM.
+
+==========================
+
+Chain 31337
+
+Estimated max fee per gas: 1.774721335 gwei
+Estimated base fee per gas: 0.887360667 gwei
+Estimated max priority fee per gas: 0.000000001 gwei
+
+Estimated total gas used for script: 1928264
+
+Estimated amount required: 0.00342213126031244 ETH
+
+==========================
+
+
+==========================
+
+ONCHAIN EXECUTION COMPLETE & SUCCESSFUL.
+
+Transactions saved to: /home/clara/cerrado/broadcast/Implanta.s.sol/31337/run-latest.json
+
+Sensitive values saved to: /home/clara/cerrado/cache/Implanta.s.sol/31337/run-latest.json
+
+[saída 0]
+$ ls broadcast/Implanta.s.sol/31337
+dry-run
+run-1795821143600.json
+run-latest.json
+run-latest.recovery.lock
+[saída 0]
+$ sh -c jq -r '.transactions[0] | .transactionType, .contractName, .contractAddress, .arguments[0]' broadcast/Implanta.s.sol/31337/run-latest.json
+CREATE
+Recibos
+0xe7f1725e7734ce288f8367e1bb143e90bb3f0512
+0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+[saída 0]
+$ sh -c jq -r '.receipts[0] | .status, .blockNumber, .gasUsed' broadcast/Implanta.s.sol/31337/run-latest.json
+0x1
+0x3
+0x16a210
+[saída 0]
+$ git status --short
+[saída 0]
+$ grep -n broadcast .gitignore
+9:# Ignores development broadcast logs
+10:!/broadcast
+11:/broadcast/*/31337/
+12:/broadcast/**/dry-run/
+[saída 0]
+R=0xe7f1725e7734ce288f8367e1bb143e90bb3f0512
+$ cast call 0xe7f1725e7734ce288f8367e1bb143e90bb3f0512 cooperativa()(address)
+0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+[saída 0]
+$ cast call 0xe7f1725e7734ce288f8367e1bb143e90bb3f0512 armazens(address)(bool) 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+true
+[saída 0]
+$ wc -c /tmp/cadeia.hex /tmp/local.hex
+12987 /tmp/cadeia.hex
+12987 /tmp/local.hex
+25974 total
+[saída 0]
+$ sh -c cmp -l /tmp/cadeia.hex /tmp/local.hex | wc -l
+120
+[saída 0]
+$ sh -c cmp /tmp/cadeia.hex /tmp/local.hex
+/tmp/cadeia.hex /tmp/local.hex differ: char 963, line 1
+[saída 1]
+$ sh -c tail -c 107 /tmp/cadeia.hex; tail -c 107 /tmp/local.hex
+a2646970667358221220052ffb16e1c383db61b7ba1eacb5d1f81eaf7976f9a9be510780fea574f6c8f064736f6c63430008260033
+a2646970667358221220052ffb16e1c383db61b7ba1eacb5d1f81eaf7976f9a9be510780fea574f6c8f064736f6c63430008260033
+[saída 0]
+$ sh -c jq -c '.deployedBytecode.immutableReferences' out/Recibos.sol/Recibos.json
+{"112":[{"start":469,"length":32},{"start":1199,"length":32},{"start":1811,"length":32}]}
+[saída 0]
+$ forge script script/Implanta.s.sol --rpc-url piloto --unlocked --sender 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+Compiling 18 files with Solc 0.8.38
+Solc 0.8.38 finished in 754.07ms
+Compiler run successful!
+Traces:
+  [1638975] → new Implanta@0x5b73C5498c1E3b4dbA84de0F1833c4a029d90519
+    └─ ← [Return] 8074 bytes of code
+
+  [3092] Implanta::run()
+    ├─ [0] VM::envAddress("ARMAZEM") [staticcall]
+    │   └─ ← [Revert] vm.envAddress: environment variable "ARMAZEM" not found
+    └─ ← [Revert] vm.envAddress: environment variable "ARMAZEM" not found
+
+
+Error: script failed: vm.envAddress: environment variable "ARMAZEM" not found
+[saída 1]
